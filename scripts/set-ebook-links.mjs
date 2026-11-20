@@ -1,4 +1,4 @@
-// Put the four Orizzonti Finanziari titles on the "ebook-professionali"
+// Put the seven Orizzonti Finanziari titles on the "ebook-professionali"
 // servizio. Usage: node --env-file=.env scripts/set-ebook-links.mjs
 //
 // A targeted update instead of re-running seed-servizi.mjs, which would also
@@ -60,6 +60,18 @@ const LINKS = [
   {
     label: "Esame OCF — Parte 2",
     url: "https://scrimmedizioni.com/product-detail/productidn/4832686/esame-ocf-parte-2-il-settore-finanziario-fondamenti-e-conoscenze-essenziali-parte-iiiii-ebook-iiivii-coll-orizzonti-finanziari--s-lucrezia-valentino",
+  },
+  {
+    label: "Esame OCF — Parte 3",
+    url: "https://scrimmedizioni.com/product-detail/productidn/5612318/esame-ocf-parte-3-il-settore-finanziario--s-lucrezia-valentino",
+  },
+  {
+    label: "Esame OCF — Dispensa integrativa 2026",
+    url: "https://scrimmedizioni.com/product-detail/productidn/5612320/esame-ocf--dispensa-integrativa-esame-2026--s-lucrezia-valentino",
+  },
+  {
+    label: "Esame IVASS",
+    url: "https://scrimmedizioni.com/product-detail/productidn/5612321/esame-ivass--s-lucrezia-valentino",
   },
 ];
 
