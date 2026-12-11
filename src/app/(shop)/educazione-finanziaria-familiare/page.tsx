@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/images/educazione-familiare/locandina.jpeg", width: 1536, height: 1024 }],
+    images: [{ url: "/images/educazione-familiare/locandina-2.jpeg", width: 1536, height: 1024 }],
   },
 };
 
@@ -141,14 +141,14 @@ export default async function EducazioneFamiliarePage() {
       <section className="section-spacing bg-[var(--color-card-subtle)]">
         <div className="container-xl grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
           <a
-            href="/images/educazione-familiare/locandina.jpeg"
+            href="/images/educazione-familiare/locandina-2.jpeg"
             target="_blank"
             rel="noopener noreferrer"
             className="block border border-[var(--color-border)] bg-[var(--color-card)] shadow-sm transition-colors hover:border-[var(--color-accent)] lg:col-span-7"
           >
             <Image
-              src="/images/educazione-familiare/locandina.jpeg"
-              alt="Locandina del percorso di educazione finanziaria familiare: quattro formule da 350, 550, 650 e 690 euro, pagamento con Stripe, PayPal o Klarna e voucher regalo personalizzato."
+              src="/images/educazione-familiare/locandina-2.jpeg"
+              alt="Locandina del percorso di educazione finanziaria familiare: quattro formule (Essenza 350 €, Armonia 550 €, Evoluzione 650 €, Orizzonte 690 €), pagamento in unica soluzione con Stripe o in tre rate con Klarna, e voucher regalo personalizzato."
               width={1536}
               height={1024}
               sizes="(max-width: 1024px) 100vw, 55vw"
