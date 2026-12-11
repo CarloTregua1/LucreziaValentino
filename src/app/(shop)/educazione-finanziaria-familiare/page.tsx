@@ -7,9 +7,10 @@ import {
   CONFRONTO,
   FAQ,
   FASI,
+  HIGHLIGHTS_STRIP,
   PERCORSI,
 } from "@/lib/content/educazione-familiare";
-import { ColloquioButton, ProgramButton, VoucherButton } from "./dialogs";
+import { ColloquioButton, JumpLink, ProgramButton, VoucherButton } from "./dialogs";
 
 // Prices come from Firestore on every request, like the servizi pages, so the
 // page always shows what Checkout will charge.
@@ -123,11 +124,16 @@ export default async function EducazioneFamiliarePage() {
 
       <div className="border-b border-[var(--color-border)] bg-[var(--color-cream-deep)]">
         <ul className="container-xl flex flex-col items-center justify-center gap-x-10 gap-y-2 py-5 text-center text-sm font-semibold tracking-wide text-[var(--color-foreground)] sm:flex-row">
-          {["Incontri online", "Prezzi per coppia", "Materiali operativi", "Riservatezza"].map(
-            (t) => (
-              <li key={t}>{t}</li>
-            ),
-          )}
+          {HIGHLIGHTS_STRIP.map((h) => (
+            <li key={h.label}>
+              <JumpLink
+                target={h.target}
+                className="link-underline transition-colors hover:text-[var(--color-accent)]"
+              >
+                {h.label}
+              </JumpLink>
+            </li>
+          ))}
         </ul>
       </div>
 
@@ -288,7 +294,7 @@ export default async function EducazioneFamiliarePage() {
             I prezzi si riferiscono all&apos;intera coppia.
           </p>
 
-          <div className="mt-12 overflow-x-auto">
+          <div id="confronto" className="mt-12 scroll-mt-28 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse bg-[var(--color-card)] text-center text-sm">
               <thead>
                 <tr className="bg-[var(--color-foreground)] text-[var(--color-background)]">
@@ -412,7 +418,11 @@ export default async function EducazioneFamiliarePage() {
           </h2>
           <div className="mt-8 border-t border-[var(--color-border)]">
             {FAQ.map((f) => (
-              <details key={f.q} className="group border-b border-[var(--color-border)] py-5">
+              <details
+                key={f.q}
+                id={f.id}
+                className="group scroll-mt-28 border-b border-[var(--color-border)] py-5"
+              >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[var(--color-foreground)] [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <span

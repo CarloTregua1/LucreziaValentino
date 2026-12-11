@@ -219,3 +219,22 @@ export function VoucherButton({
     </DialogButton>
   );
 }
+
+/**
+ * An in-page link that also opens its target when it is a closed <details>
+ * (an FAQ answer), so the visitor lands on the answer rather than a heading.
+ */
+export function JumpLink({ target, children, className }: { target: string; children: ReactNode; className?: string }) {
+  return (
+    <a
+      href={`#${target}`}
+      className={className}
+      onClick={() => {
+        const el = document.getElementById(target);
+        if (el instanceof HTMLDetailsElement) el.open = true;
+      }}
+    >
+      {children}
+    </a>
+  );
+}

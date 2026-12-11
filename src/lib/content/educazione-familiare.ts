@@ -154,12 +154,13 @@ export const FASI = [
   },
 ];
 
-export const FAQ = [
+export const FAQ: Array<{ id?: string; q: string; a: string }> = [
   {
     q: "Il prezzo è per persona o per coppia?",
     a: "Il prezzo si riferisce all'intera coppia.",
   },
   {
+    id: "faq-incontri",
     q: "Come si svolgono gli incontri?",
     a: "Online, in diretta, con un calendario concordato. Il colloquio gratuito permette di valutare la formula più adatta.",
   },
@@ -176,7 +177,16 @@ export const FAQ = [
     a: "Sì, con Klarna, quando disponibile e secondo le condizioni del gestore. Puoi pagare in un'unica soluzione con carta o PayPal.",
   },
   {
+    id: "faq-riservatezza",
     q: "Le informazioni personali sono riservate?",
     a: "Sì; eventuali informazioni a familiari richiedono il consenso dei partecipanti.",
   },
+];
+
+/** The strip under the hero: each item jumps to where the page explains it. */
+export const HIGHLIGHTS_STRIP = [
+  { label: "Incontri online", target: "faq-incontri" },
+  { label: "Prezzi per coppia", target: "percorsi" },
+  { label: "Materiali operativi", target: "confronto" },
+  { label: "Riservatezza", target: "faq-riservatezza" },
 ];
