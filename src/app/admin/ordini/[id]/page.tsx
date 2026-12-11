@@ -73,6 +73,29 @@ export default async function AdminOrderDetailPage({ params }: Props) {
         </span>
       </div>
 
+      {order.gift && (
+        <div className="mt-8 border border-[var(--color-accent)] bg-[var(--color-accent-light)] p-5">
+          <p className="text-xs uppercase tracking-widest text-[var(--color-accent-deep)]">
+            Voucher regalo
+          </p>
+          <dl className="mt-3 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+            <div><dt className="inline text-[var(--color-muted)]">Codice: </dt><dd className="inline font-mono">{order.gift.code}</dd></div>
+            <div><dt className="inline text-[var(--color-muted)]">Beneficiari: </dt><dd className="inline">{order.gift.recipients || "—"}</dd></div>
+            <div><dt className="inline text-[var(--color-muted)]">Da parte di: </dt><dd className="inline">{order.gift.from || "—"}</dd></div>
+            {order.gift.message && (
+              <div className="sm:col-span-2"><dt className="inline text-[var(--color-muted)]">Dedica: </dt><dd className="inline italic">{order.gift.message}</dd></div>
+            )}
+          </dl>
+          <Link
+            href={`/voucher/${order.gift.code}`}
+            target="_blank"
+            className="link-underline mt-4 inline-block text-sm text-[var(--color-foreground)]"
+          >
+            Apri il voucher →
+          </Link>
+        </div>
+      )}
+
       <div className="mt-10 grid gap-10 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <h2 className="text-xs uppercase tracking-widest text-[var(--color-muted)]">

@@ -103,6 +103,11 @@ export default async function AdminOrdersPage() {
                         · Link diretto{o.userId ? "" : " (ospite)"}
                       </span>
                     )}
+                    {o.gift && (
+                      <span className="ml-2 whitespace-nowrap text-xs font-medium text-[var(--color-accent-deep)]">
+                        · Voucher regalo
+                      </span>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-[var(--color-muted)]">
                     {formatDate(o.createdAt)}

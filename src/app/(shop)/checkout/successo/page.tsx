@@ -25,6 +25,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
   // Guests from a direct buy link have no account, so "my orders" would only
   // bounce them to the login page.
   let isGuestLink = false;
+  let voucherCode: string | null = null;
   let items: Array<{ name: string; quantity: number; total: number }> = [];
 
   if (session_id) {
@@ -36,6 +37,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
       total = session.amount_total ?? null;
       email = session.customer_details?.email ?? session.customer_email ?? null;
       isGuestLink = session.metadata?.source === "link";
+      if (session.metadata?.gift === "1") voucherCode = session.metadata.voucherCode ?? null;
       items = lineItems.data.map((li) => ({
         name: li.description ?? "Servizio",
         quantity: li.quantity ?? 1,
@@ -69,6 +71,23 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
             24 ore ti contatto personalmente per organizzare la consulenza o
             consegnarti il materiale digitale.
           </p>
+
+          {voucherCode && (
+            <div className="mt-10 border border-[var(--color-accent)] bg-[var(--color-accent-light)] p-6">
+              <p className="eyebrow">Il tuo voucher regalo è pronto</p>
+              <p className="mt-3 leading-relaxed text-[var(--color-foreground-soft)]">
+                Aprilo per stamparlo o salvarlo in PDF e consegnarlo ai beneficiari. Il voucher
+                non riporta il prezzo. Conserva questo link: è l&apos;unico modo per riaprirlo.
+              </p>
+              <p className="mt-3 font-mono text-sm text-[var(--color-foreground)]">{voucherCode}</p>
+              <Link
+                href={`/voucher/${voucherCode}`}
+                className="mt-5 inline-block bg-[var(--color-foreground)] px-8 py-3 text-sm tracking-wide text-[var(--color-background)] transition-colors hover:bg-[var(--color-accent)]"
+              >
+                Apri il voucher
+              </Link>
+            </div>
+          )}
 
           {items.length > 0 && (
             <div className="mt-12 border-t border-[var(--color-border)]">

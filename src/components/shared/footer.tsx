@@ -7,6 +7,7 @@ const COLUMNS = [
     title: "Studio",
     links: [
       { href: "/servizi", label: "Aree di competenza" },
+      { href: "/educazione-finanziaria-familiare", label: "Educazione familiare" },
       { href: "/convenzioni", label: "Convenzioni" },
       { href: "/calcolatore", label: "Simulatore finanziario" },
       { href: "/blog", label: "Blog" },

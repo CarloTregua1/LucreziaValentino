@@ -2,7 +2,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getServizioBySlug } from "@/lib/actions/servizi";
 import { createLinkCheckoutSession, isLinkPurchasable } from "@/lib/stripe/link-checkout";
 import { absoluteImageUrl } from "@/lib/stripe/line-items";
+import { PERCORSI_PAGE_PATH } from "@/lib/content/educazione-familiare";
 import type { ServizioDoc } from "@/types";
+
+// Pages a buy button may ask Checkout to return to on cancel (?da=…). An
+// allowlist, so the link can't be turned into a redirect to anywhere else.
+const CANCEL_PATHS = new Set([PERCORSI_PAGE_PATH]);
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -93,7 +98,11 @@ export async function GET(
   }
 
   try {
-    const checkoutUrl = await createLinkCheckoutSession(servizio, origin);
+    const da = request.nextUrl.searchParams.get("da");
+    const checkoutUrl = await createLinkCheckoutSession(servizio, origin, {
+      gift: request.nextUrl.searchParams.get("regalo") === "1",
+      cancelPath: da && CANCEL_PATHS.has(da) ? da : undefined,
+    });
     return NextResponse.redirect(checkoutUrl, { status: 303, headers: NO_STORE });
   } catch (e) {
     console.error("Direct-link checkout failed", e);

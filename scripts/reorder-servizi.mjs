@@ -61,6 +61,10 @@ const ORDER = [
   "corso-oam-catania",
   "corso-oam-reggio-calabria",
   "corso-abilitazione-oam-ivass",
+  "percorso-essenza",
+  "percorso-armonia",
+  "percorso-evoluzione",
+  "percorso-orizzonte",
 ];
 
 const snap = await db.collection("servizi").get();

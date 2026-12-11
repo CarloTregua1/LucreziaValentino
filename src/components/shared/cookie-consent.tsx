@@ -35,7 +35,7 @@ export function CookieConsent() {
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-consent-title"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[var(--color-foreground)] text-[var(--color-background)] shadow-[0_-8px_40px_rgba(10,36,99,0.25)]"
+      className="fixed print:hidden inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[var(--color-foreground)] text-[var(--color-background)] shadow-[0_-8px_40px_rgba(10,36,99,0.25)]"
     >
       <div className="container-xl flex flex-col gap-6 py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <div className="max-w-2xl">

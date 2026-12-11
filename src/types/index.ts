@@ -126,6 +126,16 @@ export interface OrderItem {
 /** "link" = guest checkout from a direct buy link (/acquista/[slug]). */
 export type OrderSource = "cart" | "link";
 
+/** A paid gift voucher (/voucher/[code]). Printed without the price. */
+export interface OrderGift {
+  code: string;
+  /** Slug of the servizio given. */
+  slug: string;
+  recipients: string;
+  from: string;
+  message: string;
+}
+
 export interface OrderDoc {
   id: string;
   /** Empty for a guest order whose email matches no account. */
@@ -139,6 +149,7 @@ export interface OrderDoc {
   currency: Currency;
   stripeSessionId: string;
   stripePaymentIntentId: string;
+  gift?: OrderGift;
   notes?: string;
   createdAt: string;
   updatedAt: string;

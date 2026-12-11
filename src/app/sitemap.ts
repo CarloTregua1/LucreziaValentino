@@ -18,10 +18,11 @@ export const dynamic = "force-dynamic";
  * they render, which is already accurate and maintains itself.
  */
 const PAGE_MODIFIED: Record<string, string> = {
-  "": "2026-09-08",
+  "": "2026-12-11",
   "/chi-siamo": "2026-07-02",
   "/convenzioni": "2026-09-08",
   "/calcolatore": "2026-10-24",
+  "/educazione-finanziaria-familiare": "2026-12-11",
   "/privacy": LEGAL_UPDATED_AT_ISO,
   "/cookie-policy": LEGAL_UPDATED_AT_ISO,
   "/termini": LEGAL_UPDATED_AT_ISO,
@@ -81,6 +82,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: modified("/convenzioni"),
       changeFrequency: "monthly",
       priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/educazione-finanziaria-familiare`,
+      lastModified: modified("/educazione-finanziaria-familiare"),
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/calcolatore`,

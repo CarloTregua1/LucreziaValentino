@@ -1,7 +1,8 @@
 import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe/client";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
-import type { OrderDoc, OrderItem, OrderSource, OrderStatus } from "@/types";
+import { GIFT_FIELDS } from "@/lib/stripe/link-checkout";
+import type { OrderDoc, OrderGift, OrderItem, OrderSource, OrderStatus } from "@/types";
 
 // Deliberately not in a "use server" file: every export of one is a Server
 // Action, callable by direct POST, and this trusts its arguments completely —
@@ -82,10 +83,27 @@ export async function upsertOrderFromStripeSession(
     createdAt: now,
     updatedAt: now,
   };
+  const gift = giftFromSession(session);
+  if (gift) order.gift = gift;
 
   await orderRef.set(order);
   if (source === "link") await sendGuestReceipt(order.stripePaymentIntentId, email);
   return { ok: true, orderId: orderRef.id, created: true };
+}
+
+/** The voucher details of a gift checkout (/acquista/<slug>?regalo=1), if it is one. */
+function giftFromSession(session: Stripe.Checkout.Session): OrderGift | undefined {
+  const code = session.metadata?.voucherCode;
+  if (session.metadata?.gift !== "1" || !code) return undefined;
+  const field = (key: string) =>
+    session.custom_fields?.find((f) => f.key === key)?.text?.value?.trim() ?? "";
+  return {
+    code,
+    slug: session.metadata?.slug ?? "",
+    recipients: field(GIFT_FIELDS.recipients),
+    from: field(GIFT_FIELDS.from),
+    message: field(GIFT_FIELDS.message),
+  };
 }
 
 async function findUserIdByEmail(email: string): Promise<string | undefined> {

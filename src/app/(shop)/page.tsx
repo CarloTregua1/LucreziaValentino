@@ -412,6 +412,41 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── Educazione finanziaria familiare (dedicated page) ── */}
+      <section className="bg-[var(--color-foreground)] text-[var(--color-background)]">
+        <div className="container-xl grid items-center gap-10 py-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <Image
+              src="/images/servizi/percorso-essenza.jpeg"
+              alt="Una coppia durante un incontro di educazione finanziaria familiare"
+              width={1536}
+              height={1024}
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              className="h-auto w-full"
+            />
+          </div>
+          <div className="lg:col-span-6">
+            <p className="eyebrow !text-[var(--color-accent-light)]">Per coppie e famiglie</p>
+            <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
+              Percorso di educazione finanziaria e{" "}
+              <span className="serif-italic text-[var(--color-accent-light)]">
+                autonomia economica familiare
+              </span>
+            </h2>
+            <p className="mt-5 leading-relaxed text-white/85">
+              Quattro formule online per organizzare bilancio, spese e scadenze e costruire un
+              piano operativo condiviso. Colloquio conoscitivo gratuito e voucher regalo.
+            </p>
+            <Link
+              href="/educazione-finanziaria-familiare"
+              className="mt-8 inline-block bg-[var(--color-background)] px-6 py-3 text-sm font-medium tracking-wide text-[var(--color-foreground)] transition-colors hover:bg-[var(--color-accent-light)]"
+            >
+              Scopri i percorsi
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── Metodo (process) ── */}
       <section className="section-spacing bg-[var(--color-card-subtle)]">
         <div className="container-xl">

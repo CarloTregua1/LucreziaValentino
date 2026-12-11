@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getServizioBySlug } from "@/lib/actions/servizi";
 import { AddToCartButton } from "./add-to-cart-button";
 import { PaymentMethods } from "@/components/shared/payment-methods";
+import { buyHref, percorsoBySlug, PERCORSI_PAGE_PATH } from "@/lib/content/educazione-familiare";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -49,6 +50,7 @@ export default async function ServizioDetailPage({ params }: Props) {
   if (!servizio || servizio.status !== "published") notFound();
 
   const heroImage = servizio.images[0]?.url ?? PLACEHOLDER_IMAGE;
+  const percorso = percorsoBySlug(servizio.slug);
   const heroAlt = servizio.images[0]?.alt ?? servizio.name;
 
   // A servizio sold off-site can point at one destination (externalUrl) or at
@@ -109,7 +111,12 @@ export default async function ServizioDetailPage({ params }: Props) {
                 future image with a different shape — it would letterbox
                 rather than crop. */}
             <div className="lg:col-span-7 space-y-3">
-              <div className="relative aspect-square overflow-hidden bg-[var(--color-card-subtle)]">
+              <div
+                className={`relative overflow-hidden bg-[var(--color-card-subtle)] ${
+                  // The educazione familiare photos are 3:2, not square posters.
+                  percorso ? "aspect-[3/2]" : "aspect-square"
+                }`}
+              >
                 <Image
                   src={heroImage}
                   alt={heroAlt}
@@ -210,6 +217,26 @@ export default async function ServizioDetailPage({ params }: Props) {
                       />
                       <PaymentMethods detail className="mt-6" />
                     </div>
+
+                    {percorso && (
+                      <div className="mt-8 border border-[var(--color-border)] bg-[var(--color-card-subtle)] p-5 text-sm leading-relaxed text-[var(--color-foreground-soft)]">
+                        Fa parte del{" "}
+                        <Link
+                          href={PERCORSI_PAGE_PATH}
+                          className="link-underline font-medium text-[var(--color-foreground)]"
+                        >
+                          Percorso di educazione finanziaria familiare
+                        </Link>
+                        : confronta le quattro formule o{" "}
+                        <a
+                          href={buyHref(servizio.slug, true)}
+                          className="link-underline font-medium text-[var(--color-foreground)]"
+                        >
+                          regalalo con un voucher personalizzato
+                        </a>
+                        .
+                      </div>
+                    )}
                   </>
                 )}
 

@@ -1,3 +1,4 @@
+import { randomBytes } from "crypto";
 import { stripe } from "@/lib/stripe/client";
 import { servizioLineItem } from "@/lib/stripe/line-items";
 import type { ServizioDoc } from "@/types";
@@ -23,21 +24,76 @@ export function isLinkPurchasable(servizio: ServizioDoc | null): servizio is Ser
  * value is still the vercel.app host in production, and localhost in dev,
  * which a phone can't reach.
  */
+export interface LinkCheckoutOptions {
+  /** Buy as a gift voucher: Checkout asks for the recipients, the sender and a dedication. */
+  gift?: boolean;
+  /** Site path the customer returns to on cancel. Defaults to the servizio page. */
+  cancelPath?: string;
+}
+
+/** Stripe Checkout custom field keys for a gift voucher, read back by the webhook. */
+export const GIFT_FIELDS = {
+  recipients: "beneficiari",
+  from: "mittente",
+  message: "dedica",
+} as const;
+
+/** A random, unguessable code; the voucher page is found by it. */
+export function newVoucherCode(): string {
+  const raw = randomBytes(8).toString("hex").toUpperCase();
+  return `LV-${raw.slice(0, 4)}-${raw.slice(4, 8)}-${raw.slice(8, 12)}-${raw.slice(12)}`;
+}
+
 export async function createLinkCheckoutSession(
   servizio: ServizioDoc,
   origin: string,
+  { gift = false, cancelPath }: LinkCheckoutOptions = {},
 ): Promise<string> {
   const base = origin.replace(/\/+$/, "");
-  const metadata = { source: "link", slug: servizio.slug };
+  const metadata: Record<string, string> = { source: "link", slug: servizio.slug };
+  if (gift) {
+    metadata.gift = "1";
+    // Chosen now, not in the webhook, so the success page can link to the
+    // voucher even if the webhook hasn't landed yet.
+    metadata.voucherCode = newVoucherCode();
+  }
+
+  const lineItem = servizioLineItem(servizio, 1, base);
+  if (gift) {
+    lineItem.price_data.product_data.name = `Voucher regalo – ${servizio.name}`;
+  }
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
-    line_items: [servizioLineItem(servizio, 1, base)],
+    line_items: [lineItem],
     success_url: `${base}/checkout/successo?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${base}/servizi/${servizio.slug}`,
+    cancel_url: `${base}${cancelPath ?? `/servizi/${servizio.slug}`}`,
     locale: "it",
     billing_address_collection: "auto",
     metadata,
+    custom_fields: gift
+      ? [
+          {
+            key: GIFT_FIELDS.recipients,
+            label: { type: "custom", custom: "Nome dei beneficiari del voucher" },
+            type: "text",
+            text: { maximum_length: 120 },
+          },
+          {
+            key: GIFT_FIELDS.from,
+            label: { type: "custom", custom: "Da parte di" },
+            type: "text",
+            text: { maximum_length: 120 },
+          },
+          {
+            key: GIFT_FIELDS.message,
+            label: { type: "custom", custom: "Aggiungi una dedica" },
+            type: "text",
+            text: { maximum_length: 255 },
+            optional: true,
+          },
+        ]
+      : undefined,
     // receipt_email can't be set yet — the email is only known once the
     // customer types it into Checkout. The webhook sets it afterwards, which
     // is what makes Stripe send the receipt (see sendGuestReceipt).

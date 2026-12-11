@@ -88,6 +88,14 @@ export default async function OrdersPage() {
                     <p className="mt-1 text-sm text-[var(--color-foreground-soft)]">
                       {formatDate(order.createdAt)}
                     </p>
+                    {order.gift && (
+                      <Link
+                        href={`/voucher/${order.gift.code}`}
+                        className="link-underline mt-2 inline-block text-sm text-[var(--color-accent)]"
+                      >
+                        Apri il voucher regalo →
+                      </Link>
+                    )}
                   </div>
                   <div className="flex flex-col items-end gap-2">
                     <span

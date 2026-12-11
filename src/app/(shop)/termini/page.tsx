@@ -188,6 +188,33 @@ export default async function TerminiPage() {
       ),
     },
     {
+      id: "voucher",
+      title: "Voucher regalo",
+      body: (
+        <>
+          <p>
+            Alcuni servizi, tra cui i percorsi di educazione finanziaria
+            familiare, possono essere acquistati come <strong>voucher
+            regalo</strong>. In fase di pagamento l’acquirente indica il nome
+            dei beneficiari, il proprio nome e un’eventuale dedica; subito dopo
+            il pagamento riceve un link al voucher, nominativo e senza
+            indicazione del prezzo, da stampare o salvare in PDF. Il voucher è
+            identificato da un codice univoco: chi ne è in possesso può
+            visualizzarlo, perciò va custodito come un buono cartaceo.
+          </p>
+          <p>
+            Per attivare il voucher i beneficiari contattano il professionista
+            indicando il codice; il calendario degli incontri viene concordato
+            con loro. L’attivazione richiede l’adesione volontaria dei
+            beneficiari. Validità e modalità di fruizione vengono concordate al
+            momento dell’attivazione. Il voucher non è convertibile in denaro;
+            il contratto resta in capo all’acquirente, al quale spettano le
+            ricevute di pagamento e il diritto di recesso descritto di seguito.
+          </p>
+        </>
+      ),
+    },
+    {
       id: "recesso",
       title: "Diritto di recesso",
       body: (
