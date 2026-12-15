@@ -417,8 +417,8 @@ export default async function HomePage() {
         <div className="container-xl grid items-center gap-10 py-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <Image
-              src="/images/servizi/percorso-essenza.jpeg"
-              alt="Una coppia durante un incontro di educazione finanziaria familiare"
+              src="/images/educazione-familiare/progetto.jpeg"
+              alt="Lucrezia Valentino con una famiglia durante un incontro di educazione finanziaria"
               width={1536}
               height={1024}
               sizes="(max-width: 1024px) 100vw, 45vw"

@@ -10,6 +10,8 @@ import {
 } from "@/lib/schemas/order";
 import { appUrl } from "@/lib/app-url";
 import { servizioLineItem } from "@/lib/stripe/line-items";
+import { consentMetadata } from "@/lib/stripe/link-checkout";
+import { isPercorsoSlug, PERCORSO_PAYMENT_METHODS } from "@/lib/content/educazione-familiare";
 import type { ServizioDoc } from "@/types";
 
 type Result =
@@ -23,7 +25,15 @@ export async function createCheckoutSession(
 ): Promise<Result> {
   const parsed = createCheckoutSessionSchema.safeParse(input);
   if (!parsed.success) {
-    return { ok: false, error: "Carrello non valido." };
+    const consent = parsed.error.issues.some(
+      (i) => i.path[0] === "privacyAck" || i.path[0] === "termsAccepted",
+    );
+    return {
+      ok: false,
+      error: consent
+        ? "Per procedere conferma di aver letto l'informativa e di accettare i Termini."
+        : "Carrello non valido.",
+    };
   }
 
   const cookieStore = await cookies();
@@ -76,9 +86,14 @@ export async function createCheckoutSession(
       cancel_url: `${APP_URL}/carrello`,
       locale: "it",
       billing_address_collection: "auto",
+      // A cart holding any percorso: card or Klarna only (see the constant).
+      payment_method_types: parsed.data.items.some((i) => isPercorsoSlug(i.productId))
+        ? [...PERCORSO_PAYMENT_METHODS]
+        : undefined,
       metadata: {
         userId: user.uid,
         source: "cart",
+        ...consentMetadata(),
       },
       payment_intent_data: {
         // In live mode a receipt is sent whenever receipt_email is set, without

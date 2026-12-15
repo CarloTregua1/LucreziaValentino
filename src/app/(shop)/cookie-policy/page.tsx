@@ -52,10 +52,24 @@ const LOCAL_STORAGE: CookieRow[] = [
     duration: "Fino alla cancellazione dei dati del browser",
   },
   {
+    name: "firebaseLocalStorageDb",
+    provider: "Questo sito (Firebase Authentication)",
+    purpose:
+      "Memoria IndexedDB del browser in cui il servizio di autenticazione conserva lo stato di accesso all’area riservata. Resta vuota finché non accedi.",
+    duration: "Fino al logout o alla cancellazione dei dati del browser",
+  },
+  {
+    name: "firebase-heartbeat-database",
+    provider: "Questo sito (Firebase)",
+    purpose:
+      "Memoria IndexedDB tecnica dell’SDK Firebase: registra soltanto le date di utilizzo della libreria, necessarie al suo funzionamento. Non contiene dati che ti identificano.",
+    duration: "Fino alla cancellazione dei dati del browser",
+  },
+  {
     name: "lv:bozza-messaggio",
     provider: "Questo sito",
     purpose:
-      "Solo se premi «Richiedi una consulenza» nel simulatore finanziario: conserva il riepilogo per proporlo nell’area messaggi, anche dopo l’accesso. Viene cancellato appena la pagina dei messaggi lo legge.",
+      "Solo se premi «Richiedi una consulenza» nel simulatore finanziario o prenoti il colloquio gratuito dei percorsi familiari: conserva il riepilogo per proporlo nell’area messaggi, anche dopo l’accesso. Viene cancellato appena la pagina dei messaggi lo legge.",
     duration: "Fino alla lettura o alla chiusura della scheda (sessionStorage)",
   },
 ];
@@ -144,7 +158,18 @@ export default async function CookiePolicyPage() {
             >
               informativa privacy di Stripe
             </a>
-            .
+            . Se scegli di accedere o registrarti con Google, la finestra di
+            accesso è gestita da Google sui propri domini, con i cookie di
+            sicurezza e di sessione descritti nell’
+            <a
+              href="https://policies.google.com/technologies/cookies?hl=it"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              informativa di Google
+            </a>
+            . Gli incontri online si svolgono su Google Meet, al di fuori di
+            questo sito.
           </p>
         </>
       ),

@@ -126,6 +126,19 @@ export function percorsoBySlug(slug: string): Percorso | undefined {
   return PERCORSI.find((p) => p.slug === slug);
 }
 
+/**
+ * Lucrezia's rule (December 2026): the percorsi are paid only by card through
+ * Stripe or in three instalments with Klarna. Every other servizio keeps the
+ * Dashboard's payment method configuration (PayPal included), so a percorso
+ * session lists its methods explicitly instead. Card wallets (Apple Pay,
+ * Google Pay) ride on "card".
+ */
+export const PERCORSO_PAYMENT_METHODS = ["card", "klarna"] as const;
+
+export function isPercorsoSlug(slug: string): boolean {
+  return PERCORSI.some((p) => p.slug === slug);
+}
+
 export const CONFRONTO: Array<{ label: string; values: [string, string, string, string] }> = [
   { label: "Incontri", values: ["5", "6", "8", "9"] },
   { label: "Ore", values: ["7,5", "12", "14", "15"] },
@@ -162,7 +175,7 @@ export const FAQ: Array<{ id?: string; q: string; a: string }> = [
   {
     id: "faq-incontri",
     q: "Come si svolgono gli incontri?",
-    a: "Online, in diretta, con un calendario concordato. Il colloquio gratuito permette di valutare la formula più adatta.",
+    a: "Online, in diretta tramite Google Meet, con un calendario concordato. Gli incontri non vengono registrati. Il colloquio gratuito permette di valutare la formula più adatta.",
   },
   {
     q: "Il servizio risolve i debiti?",
@@ -174,19 +187,79 @@ export const FAQ: Array<{ id?: string; q: string; a: string }> = [
   },
   {
     q: "Posso pagare a rate?",
-    a: "Sì, con Klarna, quando disponibile e secondo le condizioni del gestore. Puoi pagare in un'unica soluzione con carta o PayPal.",
+    a: "Sì, in tre rate con Klarna, subordinatamente alla disponibilità del servizio e all'approvazione del gestore. In alternativa puoi pagare in un'unica soluzione con carta tramite Stripe.",
   },
   {
     id: "faq-riservatezza",
     q: "Le informazioni personali sono riservate?",
-    a: "Sì; eventuali informazioni a familiari richiedono il consenso dei partecipanti.",
+    a: "Sì. Le informazioni condivise durante gli incontri non vengono comunicate ad altri, nemmeno a chi ha acquistato il percorso, senza il consenso degli interessati, fatti salvi gli obblighi di legge.",
   },
 ];
 
-/** The strip under the hero: each item jumps to where the page explains it. */
-export const HIGHLIGHTS_STRIP = [
-  { label: "Incontri online", target: "faq-incontri" },
-  { label: "Prezzi per coppia", target: "percorsi" },
-  { label: "Materiali operativi", target: "confronto" },
-  { label: "Riservatezza", target: "faq-riservatezza" },
+export interface HighlightDialog {
+  label: string;
+  subtitle: string;
+  /** Paragraphs before the list. */
+  intro: string[];
+  bullets?: string[];
+  /** Paragraphs after the list. */
+  outro?: string[];
+  /** Closing sentence that links to the privacy policy (Riservatezza only). */
+  privacyLink?: boolean;
+}
+
+/**
+ * The strip under the hero: each item opens a dialog with Lucrezia's text
+ * (email of 12 December 2026), kept word for word.
+ */
+export const HIGHLIGHTS_STRIP: HighlightDialog[] = [
+  {
+    label: "Incontri online",
+    subtitle: "Flessibilità e accompagnamento personalizzato",
+    intro: [
+      "Gli incontri si svolgono online, in diretta, attraverso appuntamenti riservati alla coppia, programmati in funzione delle esigenze lavorative e familiari dei partecipanti.",
+      "Ogni sessione integra momenti di confronto, approfondimenti, esercitazioni pratiche e strumenti di pianificazione, con un approccio personalizzato finalizzato allo sviluppo di competenze concrete e di una progressiva autonomia economica.",
+    ],
+  },
+  {
+    label: "Prezzi per coppia",
+    subtitle: "Trasparenza e chiarezza",
+    intro: [
+      "Tutti gli importi indicati si riferiscono all'intera coppia e comprendono gli incontri, le attività e i materiali operativi previsti dal programma selezionato.",
+      "Le formule Evoluzione e Orizzonte includono anche incontri di verifica programmati, finalizzati a consolidare le competenze acquisite e a favorire la continuità del percorso.",
+      "È possibile effettuare il pagamento in un'unica soluzione tramite Stripe oppure in tre rate tramite Klarna, subordinatamente alla disponibilità del servizio e all'approvazione del gestore.",
+    ],
+  },
+  {
+    label: "Materiali operativi",
+    subtitle: "Dalla conoscenza all'autonomia",
+    intro: [
+      "Il percorso è accompagnato da strumenti didattici e operativi progettati per tradurre le conoscenze acquisite in comportamenti concreti e applicabili nella vita quotidiana.",
+      "In funzione del programma selezionato, vengono messi a disposizione:",
+    ],
+    bullets: [
+      "Modelli di bilancio familiare.",
+      "Registri delle entrate e delle uscite.",
+      "Schede di analisi delle abitudini di spesa.",
+      "Prospetti degli impegni finanziari e delle scadenze.",
+      "Strumenti per la pianificazione economica e il risparmio.",
+      "Schede per la definizione degli obiettivi familiari.",
+      "Piani d'azione personalizzati.",
+      "Schede di verifica dei progressi, ove previste.",
+    ],
+    outro: [
+      "I materiali rimangono a disposizione dei partecipanti anche al termine del percorso, per favorire la continuità e l'applicazione autonoma del metodo acquisito.",
+    ],
+  },
+  {
+    label: "Riservatezza",
+    subtitle: "Fiducia, rispetto e tutela della persona",
+    intro: [
+      "Ogni percorso si sviluppa in un contesto professionale, riservato, accogliente e non giudicante, nel pieno rispetto delle esperienze personali e delle specificità di ciascuna famiglia.",
+      "Le informazioni di natura personale, economica e familiare condivise durante gli incontri sono trattate nel rispetto della riservatezza professionale e della normativa applicabile in materia di protezione dei dati personali.",
+      "Anche qualora il percorso venga acquistato da un familiare o da una terza persona, le informazioni condivise durante gli incontri non saranno comunicate all'acquirente senza il consenso degli interessati, fatti salvi gli obblighi di legge.",
+      "L'ascolto, la fiducia reciproca, il rispetto e l'autonomia decisionale rappresentano i principi fondamentali dell'accompagnamento.",
+    ],
+    privacyLink: true,
+  },
 ];

@@ -1,6 +1,8 @@
 import { randomBytes } from "crypto";
 import { stripe } from "@/lib/stripe/client";
 import { servizioLineItem } from "@/lib/stripe/line-items";
+import { isPercorsoSlug, PERCORSO_PAYMENT_METHODS } from "@/lib/content/educazione-familiare";
+import { LEGAL_UPDATED_AT_ISO } from "@/lib/legal/dates";
 import type { ServizioDoc } from "@/types";
 
 // Deliberately not in a "use server" file: every export of one is a Server
@@ -14,7 +16,8 @@ export function isLinkPurchasable(servizio: ServizioDoc | null): servizio is Ser
 
 /**
  * A guest Checkout Session for one servizio, used by the direct buy links
- * (/acquista/[slug]) that the admin sends to new customers. No account is
+ * (/acquista/[slug]) that the admin sends to new customers, once the
+ * customer has ticked the privacy and terms boxes on that page. No account is
  * needed: Stripe collects the email, and the webhook links the order to an
  * existing account with that email, if there is one.
  *
@@ -29,6 +32,15 @@ export interface LinkCheckoutOptions {
   gift?: boolean;
   /** Site path the customer returns to on cancel. Defaults to the servizio page. */
   cancelPath?: string;
+}
+
+/**
+ * Proof of the two separate acknowledgements ticked on the site before
+ * Checkout: when, and against which version of the legal pages.
+ */
+export function consentMetadata(): Record<string, string> {
+  const at = new Date().toISOString();
+  return { privacyAck: at, termsAccepted: at, legalVersion: LEGAL_UPDATED_AT_ISO };
 }
 
 /** Stripe Checkout custom field keys for a gift voucher, read back by the webhook. */
@@ -50,7 +62,11 @@ export async function createLinkCheckoutSession(
   { gift = false, cancelPath }: LinkCheckoutOptions = {},
 ): Promise<string> {
   const base = origin.replace(/\/+$/, "");
-  const metadata: Record<string, string> = { source: "link", slug: servizio.slug };
+  const metadata: Record<string, string> = {
+    source: "link",
+    slug: servizio.slug,
+    ...consentMetadata(),
+  };
   if (gift) {
     metadata.gift = "1";
     // Chosen now, not in the webhook, so the success page can link to the
@@ -70,6 +86,9 @@ export async function createLinkCheckoutSession(
     cancel_url: `${base}${cancelPath ?? `/servizi/${servizio.slug}`}`,
     locale: "it",
     billing_address_collection: "auto",
+    payment_method_types: isPercorsoSlug(servizio.slug)
+      ? [...PERCORSO_PAYMENT_METHODS]
+      : undefined,
     metadata,
     custom_fields: gift
       ? [

@@ -10,7 +10,7 @@ import {
   HIGHLIGHTS_STRIP,
   PERCORSI,
 } from "@/lib/content/educazione-familiare";
-import { ColloquioButton, JumpLink, ProgramButton, VoucherButton } from "./dialogs";
+import { ColloquioButton, HighlightButton, ProgramButton, VoucherButton } from "./dialogs";
 
 // Prices come from Firestore on every request, like the servizi pages, so the
 // page always shows what Checkout will charge.
@@ -126,12 +126,10 @@ export default async function EducazioneFamiliarePage() {
         <ul className="container-xl flex flex-col items-center justify-center gap-x-10 gap-y-2 py-5 text-center text-sm font-semibold tracking-wide text-[var(--color-foreground)] sm:flex-row">
           {HIGHLIGHTS_STRIP.map((h) => (
             <li key={h.label}>
-              <JumpLink
-                target={h.target}
-                className="link-underline transition-colors hover:text-[var(--color-accent)]"
-              >
-                {h.label}
-              </JumpLink>
+              <HighlightButton
+                item={h}
+                className="link-underline font-semibold tracking-wide transition-colors hover:text-[var(--color-accent)]"
+              />
             </li>
           ))}
         </ul>
@@ -341,17 +339,14 @@ export default async function EducazioneFamiliarePage() {
                 <dd className="inline">in un&apos;unica soluzione, tramite Stripe</dd>
               </div>
               <div>
-                <dt className="inline font-semibold text-[var(--color-foreground)]">PayPal · </dt>
-                <dd className="inline">in un&apos;unica soluzione</dd>
-              </div>
-              <div>
                 <dt className="inline font-semibold text-[var(--color-foreground)]">Klarna · </dt>
-                <dd className="inline">pagamento a rate</dd>
+                <dd className="inline">in tre rate</dd>
               </div>
             </dl>
             <p className="mt-5 text-sm leading-relaxed text-[var(--color-muted)]">
-              Il pagamento avviene sulla pagina sicura di Stripe; non serve registrarsi. Le
-              modalità a rate dipendono dall&apos;approvazione e dalle condizioni del gestore.
+              Il pagamento avviene sulla pagina sicura di Stripe; non serve registrarsi. Il
+              pagamento in tre rate con Klarna è subordinato alla disponibilità del servizio e
+              all&apos;approvazione del gestore.
             </p>
           </div>
 

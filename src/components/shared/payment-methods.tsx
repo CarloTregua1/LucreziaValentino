@@ -3,6 +3,8 @@ interface Props {
   tone?: "light" | "dark";
   /** Adds the explanatory sentence under the badges. */
   detail?: boolean;
+  /** The percorsi familiari are paid by card or Klarna only, never PayPal. */
+  noPaypal?: boolean;
   className?: string;
 }
 
@@ -16,6 +18,7 @@ interface Props {
 export function PaymentMethods({
   tone = "light",
   detail = false,
+  noPaypal = false,
   className = "",
 }: Props) {
   const muted =
@@ -39,14 +42,17 @@ export function PaymentMethods({
         <span className={`border px-2.5 py-1 text-xs tracking-wide ${badge}`}>
           Klarna
         </span>
-        <span className={`border px-2.5 py-1 text-xs tracking-wide ${badge}`}>
-          PayPal
-        </span>
+        {!noPaypal && (
+          <span className={`border px-2.5 py-1 text-xs tracking-wide ${badge}`}>
+            PayPal
+          </span>
+        )}
       </div>
       {detail && (
         <p className={`mt-3 text-xs leading-relaxed ${muted}`}>
-          Il pagamento è gestito da Stripe. Puoi pagare con carta di credito o
-          debito, oppure scegliere Klarna o PayPal al momento del checkout.
+          {noPaypal
+            ? "Il pagamento è gestito da Stripe. Puoi pagare con carta in un’unica soluzione oppure in tre rate con Klarna, subordinatamente all’approvazione del gestore."
+            : "Il pagamento è gestito da Stripe. Puoi pagare con carta di credito o debito, oppure scegliere Klarna o PayPal al momento del checkout."}
         </p>
       )}
     </div>

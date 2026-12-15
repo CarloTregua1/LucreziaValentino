@@ -131,6 +131,29 @@ export default async function VoucherPage({ params }: Props) {
             <p className="mt-3 text-sm text-[var(--color-foreground)]">
               lucreziavalentino.com · +39 350 850 2846
             </p>
+
+            {/* Art. 14 GDPR: the recipients' names came from the buyer, so the
+                voucher itself, on screen and on paper, carries their notice. */}
+            <div className="mx-auto mt-10 max-w-lg border-t border-[var(--color-border)] pt-6 text-left text-[0.7rem] leading-relaxed text-[var(--color-muted)]">
+              <p className="font-semibold uppercase tracking-widest">
+                Informativa per i beneficiari (art. 14 GDPR)
+              </p>
+              <p className="mt-2">
+                Titolare del trattamento: Salvatrice Lucrezia Valentino,
+                s.lucreziavalentino@gmail.com. I nominativi riportati su questo voucher e
+                l&apos;eventuale dedica sono stati forniti dalla persona che lo ha acquistato e
+                sono trattati soltanto per predisporre, gestire e consentire l&apos;attivazione del
+                voucher (legittimo interesse, art. 6.1.f GDPR), per il tempo necessario al suo
+                utilizzo, alla scadenza e alla gestione amministrativa. Non sono comunicati a terzi
+                se non ai fornitori tecnici del sito. L&apos;acquirente non ha accesso alle
+                informazioni che condividerete durante gli incontri. Potete esercitare i diritti
+                previsti dagli artt. 15–22 GDPR scrivendo al titolare. Informativa completa:{" "}
+                <a href="/privacy#voucher" className="underline underline-offset-2">
+                  lucreziavalentino.com/privacy
+                </a>
+                .
+              </p>
+            </div>
           </div>
         </article>
 

@@ -37,6 +37,11 @@ const HIGHLIGHTS = [
   { label: "Pagamento", value: "Stripe, Klarna, PayPal" },
 ];
 
+// The percorsi familiari are paid by card or Klarna only.
+const PERCORSO_HIGHLIGHTS = HIGHLIGHTS.map((h) =>
+  h.label === "Pagamento" ? { ...h, value: "Stripe, Klarna" } : h,
+);
+
 const EXTERNAL_HIGHLIGHTS = [
   { label: "Formato", value: "100% online" },
   { label: "Accesso", value: "Immediato" },
@@ -215,7 +220,7 @@ export default async function ServizioDetailPage({ params }: Props) {
                         priceCents={servizio.priceCents}
                         image={heroImage}
                       />
-                      <PaymentMethods detail className="mt-6" />
+                      <PaymentMethods detail noPaypal={!!percorso} className="mt-6" />
                     </div>
 
                     {percorso && (
@@ -242,7 +247,7 @@ export default async function ServizioDetailPage({ params }: Props) {
 
                 {/* Highlights */}
                 <ul className="mt-8 grid grid-cols-3 gap-px border border-[var(--color-border)] bg-[var(--color-border)]">
-                  {(isExternal ? EXTERNAL_HIGHLIGHTS : HIGHLIGHTS).map((h) => (
+                  {(isExternal ? EXTERNAL_HIGHLIGHTS : percorso ? PERCORSO_HIGHLIGHTS : HIGHLIGHTS).map((h) => (
                     <li
                       key={h.label}
                       className="bg-[var(--color-background)] px-3 py-4 text-center"

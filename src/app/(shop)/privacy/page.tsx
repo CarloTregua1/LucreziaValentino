@@ -1,309 +1,495 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { LegalPage, type LegalSection } from "../_components/legal-page";
 import { LEGAL_UPDATED_AT } from "@/lib/legal/dates";
-import { getTitolare, titolareLines } from "@/lib/legal/titolare";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Informativa sul trattamento dei dati personali ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).",
+    "Informativa sul trattamento dei dati personali ai sensi degli articoli 13 e 14 del Regolamento UE 2016/679 (GDPR) e del D.Lgs. 196/2003.",
   robots: { index: true, follow: true },
 };
 
-export default async function PrivacyPage() {
-  const titolare = await getTitolare();
+// The text is Lucrezia's "Informativa sul trattamento dei dati personali"
+// (December 2026), sections 1–19, kept word for word. The controller's
+// details are part of that text, so they are written here rather than read
+// from the admin settings like the other legal pages.
+const EMAIL = "s.lucreziavalentino@gmail.com";
+const PHONE = "+39 350 850 2846";
 
-  const sections: LegalSection[] = [
-    {
-      id: "titolare",
-      title: "Titolare del trattamento",
-      body: (
-        <>
-          <p>
-            Il titolare del trattamento dei dati personali raccolti tramite
-            questo sito è:
-          </p>
-          <ul>
-            {titolareLines(titolare).map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-          <p>
-            Per qualunque richiesta relativa ai tuoi dati personali puoi
-            scrivere a{" "}
-            <a href={`mailto:${titolare.email}`}>{titolare.email}</a>. Non è
-            stato nominato un Responsabile della protezione dei dati (DPO), non
-            ricorrendone i presupposti di legge.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: "dati",
-      title: "Quali dati raccolgo",
-      body: (
-        <>
-          <h3>Dati che fornisci volontariamente</h3>
-          <ul>
-            <li>
-              <strong>Registrazione all’area riservata:</strong> nome o
-              denominazione, indirizzo email e password. La password è gestita
-              e conservata in forma cifrata dal servizio di autenticazione
-              Firebase: non è mai visibile né accessibile al titolare.
-            </li>
-            <li>
-              <strong>Messaggi e richieste:</strong> il contenuto delle
-              conversazioni che apri dall’area riservata, insieme alla data di
-              invio e all’identificativo del tuo account.
-            </li>
-            <li>
-              <strong>Acquisti:</strong> indirizzo email, servizi acquistati,
-              importo, valuta, stato dell’ordine e identificativi della
-              transazione. Se acquisti da un link diretto senza accedere,
-              l’email che indichi a Stripe viene usata per collegare l’ordine
-              al tuo account, se ne hai uno. I <strong>dati di pagamento</strong> (numero di
-              carta, intestatario, scadenza) sono raccolti e trattati
-              direttamente da Stripe sulla propria pagina di pagamento:{" "}
-              <strong>non transitano né vengono conservati su questo sito</strong>.
-              Gli eventuali dati di fatturazione richiesti in fase di
-              pagamento sono raccolti da Stripe e resi disponibili al titolare
-              per gli adempimenti fiscali.
-            </li>
-          </ul>
+function External({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
 
-          <h3>Dati raccolti automaticamente</h3>
-          <ul>
-            <li>
-              <strong>Log tecnici del server:</strong> indirizzo IP, data e ora
-              della richiesta, pagina richiesta, tipo di browser e sistema
-              operativo. Sono registrati dal fornitore di hosting per garantire
-              il funzionamento e la sicurezza del sito.
-            </li>
-            <li>
-              <strong>Cookie tecnici e memoria locale del browser:</strong>{" "}
-              descritti in dettaglio nella{" "}
-              <Link href="/cookie-policy">Cookie Policy</Link>.
-            </li>
-          </ul>
-          <h3>Simulatore finanziario</h3>
-          <p>
-            I dati che inserisci nel{" "}
-            <Link href="/calcolatore">simulatore finanziario</Link> (reddito, importi,
-            età, tipo di contratto e simili) vengono elaborati{" "}
-            <strong>
-              esclusivamente nel tuo browser: non vengono inviati a questo
-              sito, non vengono salvati e il titolare non vi ha accesso
-            </strong>
-            . Chiudendo o ricaricando la pagina vanno persi. Se scegli di
-            usare il pulsante «Richiedi una consulenza», il riepilogo
-            viene soltanto proposto come testo nell’area messaggi: diventa un
-            messaggio, e quindi viene trattato come descritto sopra, solo se
-            decidi tu di inviarlo.
-          </p>
+function Table({ head, rows }: { head: [string, string]; rows: Array<[string, string]> }) {
+  return (
+    <div className="legal-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{head[0]}</th>
+            <th scope="col">{head[1]}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([a, b]) => (
+            <tr key={a}>
+              <td>{a}</td>
+              <td>{b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
-          <p>
-            Non raccolgo categorie particolari di dati (art. 9 GDPR) e ti invito
-            a non inserirne nei messaggi. Non utilizzo strumenti di
-            profilazione, pubblicità comportamentale o analisi statistica di
-            terze parti.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: "finalita",
-      title: "Perché tratto i tuoi dati e su quale base",
-      body: (
-        <>
-          <ul>
-            <li>
-              <strong>Creare e gestire il tuo account</strong> e permetterti di
-              accedere all’area riservata, agli ordini e ai messaggi. Base
-              giuridica: esecuzione di un contratto o di misure precontrattuali
-              (art. 6.1.b GDPR).
-            </li>
-            <li>
-              <strong>Rispondere alle tue richieste</strong> e fornirti la
-              consulenza, la formazione o il materiale richiesto. Base
-              giuridica: art. 6.1.b GDPR.
-            </li>
-            <li>
-              <strong>Gestire ordini, pagamenti e ricevute.</strong> Base
-              giuridica: art. 6.1.b GDPR e, per la fatturazione e la
-              conservazione dei documenti contabili, obbligo legale (art. 6.1.c
-              GDPR).
-            </li>
-            <li>
-              <strong>Garantire la sicurezza del sito</strong> e prevenire
-              abusi, frodi o accessi non autorizzati. Base giuridica: legittimo
-              interesse del titolare (art. 6.1.f GDPR).
-            </li>
-          </ul>
-          <p>
-            Il conferimento dei dati contrassegnati come obbligatori nei moduli
-            è necessario per registrarsi, acquistare o ricevere risposta: senza
-            di essi il servizio non può essere erogato. Il conferimento degli
-            altri dati è facoltativo.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: "destinatari",
-      title: "A chi vengono comunicati",
-      body: (
-        <>
-          <p>
-            I tuoi dati non vengono venduti né ceduti a terzi per finalità
-            commerciali. Sono trattati dal titolare e da un numero ristretto di
-            fornitori tecnologici, nominati responsabili del trattamento ai
-            sensi dell’art. 28 GDPR, che li trattano esclusivamente su
-            istruzione del titolare:
-          </p>
-          <ul>
-            <li>
-              <strong>Google Ireland Ltd.</strong> — servizi Firebase
-              (autenticazione, database Firestore, archiviazione file).
-            </li>
-            <li>
-              <strong>Stripe Payments Europe Ltd.</strong> — gestione dei
-              pagamenti online, inclusi i metodi Klarna e PayPal resi
-              disponibili tramite Stripe. Stripe agisce anche come titolare
-              autonomo per gli obblighi antiriciclaggio e antifrode che le sono
-              propri. Se scegli Klarna o PayPal, il pagamento si completa sulle
-              loro pagine e i dati che inserisci lì sono trattati da ciascuna
-              di esse come titolare autonomo, secondo la propria informativa.
-            </li>
-            <li>
-              <strong>Vercel Inc.</strong> — hosting e distribuzione del sito.
-            </li>
-          </ul>
-          <p>
-            I dati possono inoltre essere comunicati al consulente fiscale e
-            contabile del titolare e, se richiesto, all’autorità giudiziaria o
-            ad altre autorità pubbliche nei casi previsti dalla legge.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: "trasferimenti",
-      title: "Trasferimenti fuori dallo Spazio economico europeo",
-      body: (
+const FINALITA: Array<[string, string]> = [
+  [
+    "Rispondere a richieste di informazioni e preventivi",
+    "Art. 6.1.b GDPR – misure precontrattuali richieste dall’interessato.",
+  ],
+  [
+    "Gestire registrazione, area riservata, appuntamenti e colloqui",
+    "Art. 6.1.b – misure precontrattuali o esecuzione del contratto.",
+  ],
+  [
+    "Erogare servizi professionali, educativi e formativi richiesti",
+    "Art. 6.1.b – esecuzione del contratto con l’interessato.",
+  ],
+  ["Gestire acquisti, ordini e pagamenti", "Art. 6.1.b – esecuzione del contratto."],
+  ["Adempiere agli obblighi fiscali, amministrativi e contabili", "Art. 6.1.c – obbligo legale."],
+  [
+    "Gestire voucher acquistati a favore di terzi",
+    "Art. 6.1.f – legittimo interesse alla predisposizione e fruizione del regalo, previa valutazione di bilanciamento.",
+  ],
+  [
+    "Garantire la sicurezza dei sistemi e prevenire abusi",
+    "Art. 6.1.f – legittimo interesse alla sicurezza.",
+  ],
+  [
+    "Gestire controversie e tutelare i diritti del titolare",
+    "Art. 6.1.f – legittimo interesse alla tutela dei diritti.",
+  ],
+];
+
+const CONSERVAZIONE: Array<[string, string]> = [
+  [
+    "Account",
+    "Durata dell’iscrizione ed eventuale gestione delle contestazioni, fino a 12 mesi dalla cancellazione.",
+  ],
+  ["Messaggi e richieste", "24 mesi dall’ultimo contatto."],
+  ["Fatture e documentazione contabile", "10 anni, salvo ulteriori obblighi di legge."],
+  [
+    "Documentazione dei servizi professionali",
+    "Durata della prestazione e tempo necessario agli adempimenti connessi.",
+  ],
+  [
+    "Documentazione dei percorsi familiari",
+    "Durata del percorso e delle verifiche, più il tempo necessario alla restituzione dei materiali e alla gestione delle richieste residue.",
+  ],
+  ["Voucher", "Periodo necessario all’utilizzo, scadenza e gestione amministrativa."],
+  [
+    "Dati tecnici",
+    "Tempo necessario alla sicurezza e al funzionamento dei sistemi, secondo le configurazioni dei fornitori.",
+  ],
+];
+
+const SECTIONS: LegalSection[] = [
+  {
+    id: "titolare",
+    title: "Titolare del trattamento",
+    body: (
+      <>
         <p>
-          I servizi sopra indicati possono comportare il trasferimento di dati
-          verso paesi terzi, in particolare gli Stati Uniti. Tali trasferimenti
-          avvengono sulla base delle Clausole contrattuali tipo approvate dalla
-          Commissione europea e, ove applicabile, della decisione di adeguatezza
-          relativa al EU–US Data Privacy Framework, con le misure supplementari
-          adottate dai rispettivi fornitori. Puoi richiedere copia delle
-          garanzie adottate scrivendo al titolare.
+          Il titolare del trattamento dei dati personali è Salvatrice Lucrezia Valentino,
+          educatrice finanziaria, formatrice, consulente del credito e microcredito, orientatrice
+          e progettista formativa.
         </p>
-      ),
-    },
-    {
-      id: "conservazione",
-      title: "Per quanto tempo li conservo",
-      body: (
         <ul>
           <li>
-            <strong>Dati dell’account:</strong> per tutta la durata
-            dell’iscrizione e fino a 12 mesi dalla richiesta di cancellazione,
-            per gestire eventuali contestazioni.
+            Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </li>
           <li>
-            <strong>Messaggi e conversazioni:</strong> 24 mesi dall’ultimo
-            messaggio scambiato.
+            Telefono: <a href="tel:+393508502846">{PHONE}</a>
           </li>
           <li>
-            <strong>Ordini, ricevute e documenti contabili:</strong> 10 anni,
-            come previsto dall’art. 2220 del Codice civile e dalla normativa
-            fiscale.
-          </li>
-          <li>
-            <strong>Log tecnici:</strong> per il tempo strettamente necessario
-            alla sicurezza e alla diagnostica, secondo le politiche di
-            conservazione del fornitore di hosting.
+            Sito web: <Link href="/">www.lucreziavalentino.com</Link>
           </li>
         </ul>
-      ),
-    },
-    {
-      id: "diritti",
-      title: "I tuoi diritti",
-      body: (
-        <>
-          <p>
-            In qualunque momento puoi esercitare i diritti previsti dagli
-            articoli da 15 a 22 del GDPR:
-          </p>
-          <ul>
-            <li>accedere ai tuoi dati e ottenerne copia;</li>
-            <li>chiederne la rettifica o l’aggiornamento;</li>
-            <li>
-              chiederne la cancellazione, quando non sussistano obblighi di
-              conservazione;
-            </li>
-            <li>chiederne la limitazione del trattamento;</li>
-            <li>
-              opporti al trattamento fondato sul legittimo interesse del
-              titolare;
-            </li>
-            <li>
-              ricevere i dati in formato strutturato e di uso comune
-              (portabilità);
-            </li>
-            <li>revocare il consenso, dove il trattamento vi si fondi.</li>
-          </ul>
-          <p>
-            Per esercitarli scrivi a{" "}
-            <a href={`mailto:${titolare.email}`}>{titolare.email}</a>: riceverai
-            riscontro entro un mese. Se ritieni che il trattamento violi la
-            normativa, puoi proporre reclamo al{" "}
-            <a
-              href="https://www.garanteprivacy.it"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Garante per la protezione dei dati personali
-            </a>{" "}
-            o rivolgerti all’autorità giudiziaria.
-          </p>
-        </>
-      ),
-    },
-    {
-      id: "decisioni-minori",
-      title: "Decisioni automatizzate e minori",
-      body: (
         <p>
-          Non viene effettuato alcun processo decisionale automatizzato né
-          alcuna profilazione che produca effetti giuridici sulla tua persona. I
-          servizi non sono destinati a minori di 18 anni: non è consentita la
-          registrazione né l’acquisto da parte di minori senza il consenso di
-          chi ne esercita la responsabilità genitoriale.
+          Operatività: Catania e Milano, con attività in presenza e online su tutto il territorio
+          nazionale. Per informazioni sul trattamento e per esercitare i propri diritti è
+          possibile contattare direttamente il titolare. Non è stato nominato un Responsabile
+          della protezione dei dati (DPO), non ricorrendo, allo stato attuale, i presupposti di
+          obbligatorietà.
         </p>
-      ),
-    },
-    {
-      id: "sicurezza-modifiche",
-      title: "Sicurezza e aggiornamenti dell’informativa",
-      body: (
+      </>
+    ),
+  },
+  {
+    id: "ambito",
+    title: "Ambito di applicazione",
+    body: (
+      <>
         <p>
-          Adotto misure tecniche e organizzative adeguate a proteggere i dati:
-          connessione cifrata TLS su tutte le pagine, autenticazione gestita da
-          Firebase, cookie di sessione <em>httpOnly</em> non leggibile da
-          script, accesso all’area amministrativa limitato agli account
-          autorizzati e regole di sicurezza sul database. Questa informativa può
-          essere aggiornata per adeguarla a modifiche normative o al servizio:
-          la versione vigente è sempre quella pubblicata su questa pagina, con
-          l’indicazione della data di ultimo aggiornamento.
+          L’informativa riguarda la navigazione e l’utilizzo del sito, la registrazione e
+          l’accesso all’area riservata, le richieste di informazioni e la prenotazione di
+          appuntamenti, nonché:
         </p>
-      ),
-    },
-  ];
+        <ul>
+          <li>
+            Educazione finanziaria individuale e familiare; consulenza e orientamento in materia
+            di credito e microcredito.
+          </li>
+          <li>
+            Attività in ambito fiscale e previdenziale; formazione professionale e aziendale;
+            orientamento professionale e formativo.
+          </li>
+          <li>
+            Acquisto di corsi, ebook, guide, materiali digitali e voucher regalo; servizi
+            professionali online e in presenza.
+          </li>
+        </ul>
+        <p>
+          Qualora specifiche prestazioni comportino trattamenti ulteriori, agli interessati
+          saranno fornite apposite informative integrative.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "dati",
+    title: "Tipologie e origine dei dati personali trattati",
+    body: (
+      <>
+        <h3>Dati identificativi e di contatto</h3>
+        <p>
+          Nome, cognome, indirizzo email, numero di telefono, codice fiscale, partita IVA,
+          indirizzo e informazioni necessarie alla gestione amministrativa e fiscale.
+        </p>
+        <h3>Dati relativi all’area riservata</h3>
+        <p>
+          Informazioni fornite durante la registrazione, identificativi dell’account, dati di
+          autenticazione, messaggi, richieste e informazioni relative ai servizi acquistati. La
+          gestione delle credenziali è affidata al servizio di autenticazione Google Firebase.
+        </p>
+        <h3>Dati professionali, formativi ed economici</h3>
+        <p>
+          Informazioni relative alle esperienze professionali, alle competenze, alle esigenze
+          formative, alla situazione lavorativa, economica, finanziaria e patrimoniale,
+          limitatamente a quanto necessario allo svolgimento del servizio richiesto.
+        </p>
+        <h3>Dati relativi agli acquisti e ai voucher regalo</h3>
+        <p>
+          Informazioni riguardanti ordini, prodotti e servizi acquistati, importi, stato e
+          identificativi delle transazioni, dati necessari agli adempimenti contabili e fiscali.
+          Per i voucher: nominativi dell’acquirente e dei beneficiari, eventuale dedica e
+          informazioni necessarie alla gestione del buono. I dati dei beneficiari provengono
+          dalla persona che effettua l’acquisto.
+        </p>
+        <h3>Dati di navigazione</h3>
+        <p>
+          Indirizzo IP, tipologia di browser, sistema operativo, informazioni tecniche di accesso
+          e registri informatici necessari al funzionamento e alla sicurezza del sito.
+        </p>
+        <h3>Categorie particolari di dati</h3>
+        <p>
+          Il trattamento delle categorie particolari previste dall’articolo 9 GDPR avviene
+          esclusivamente quando necessario, in presenza delle condizioni di liceità previste e
+          fornendo specifiche informazioni agli interessati. Gli utenti sono invitati a non
+          trasmettere dati personali non pertinenti alle prestazioni richieste.
+        </p>
+        <p>
+          Salvo quanto indicato per i voucher e i dati acquisiti dai sistemi tecnici o dai
+          fornitori di pagamento, le informazioni sono raccolte direttamente presso gli
+          interessati.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "finalita",
+    title: "Finalità e basi giuridiche del trattamento",
+    body: (
+      <>
+        <Table head={["Finalità", "Base giuridica"]} rows={FINALITA} />
+        <p>
+          Il trattamento necessario all’esecuzione di un contratto con l’interessato, a misure
+          precontrattuali da lui richieste o a obblighi di legge non richiede il consenso. Nei
+          trattamenti fondati sul legittimo interesse vengono valutati necessità,
+          proporzionalità e diritti degli interessati. Non vengono effettuati invii di newsletter
+          o comunicazioni promozionali.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "conferimento",
+    title: "Natura del conferimento",
+    body: (
+      <p>
+        Il conferimento dei dati necessari alla gestione delle richieste, all’esecuzione dei
+        servizi o all’adempimento degli obblighi normativi è indispensabile. La loro mancata
+        comunicazione potrebbe impedire, in tutto o in parte, l’erogazione del servizio
+        richiesto. Le informazioni non necessarie sono facoltative.
+      </p>
+    ),
+  },
+  {
+    id: "percorsi-familiari",
+    title: "Percorsi di educazione finanziaria e autonomia economica familiare",
+    body: (
+      <p>
+        Nell’ambito dei programmi Essenza, Armonia, Evoluzione e Orizzonte, le informazioni
+        personali, economiche e finanziarie dei partecipanti sono trattate per lo svolgimento
+        delle attività educative, la predisposizione degli strumenti operativi e gli eventuali
+        incontri di verifica. Gli incontri si svolgono in un ambiente professionale, riservato,
+        rispettoso e non giudicante. Ai partecipanti viene fornita un’informativa specifica prima
+        della raccolta diretta delle informazioni necessarie.
+      </p>
+    ),
+  },
+  {
+    id: "voucher",
+    title: "Voucher regalo e acquisti effettuati da terzi",
+    body: (
+      <p>
+        Alcuni servizi possono essere acquistati sotto forma di voucher regalo nominativo. In
+        tali circostanze, il titolare riceve dall’acquirente dati personali dei beneficiari
+        esclusivamente per predisporre, gestire e consentire l’attivazione del voucher. Ai
+        beneficiari vengono fornite le informazioni previste dall’articolo 14 GDPR nei termini di
+        legge: entro un mese dalla raccolta o, se precedente, al primo contatto o alla prima
+        comunicazione ad altro destinatario, salvo le eccezioni applicabili. Il voucher è
+        visualizzabile tramite il relativo codice; chi lo riceve deve custodirlo con
+        riservatezza. L’acquisto per altre persone non attribuisce all’acquirente alcun diritto
+        automatico di accesso alle informazioni personali, economiche o finanziarie condivise dai
+        beneficiari. All’acquirente sono comunicate soltanto le informazioni amministrative
+        necessarie alla gestione dell’acquisto; ulteriori comunicazioni richiedono un’idonea base
+        giuridica, fatti salvi gli obblighi di legge.
+      </p>
+    ),
+  },
+  {
+    id: "incontri-online",
+    title: "Incontri online",
+    body: (
+      <p>
+        Le attività professionali a distanza possono essere svolte tramite Google Meet. I dati
+        necessari alla gestione degli appuntamenti, alla comunicazione e allo svolgimento degli
+        incontri, compresi voce, immagini e dati tecnici pertinenti, sono trattati per le relative
+        finalità. Gli incontri dei percorsi familiari non vengono registrati dal titolare.
+      </p>
+    ),
+  },
+  {
+    id: "pagamenti",
+    title: "Pagamenti online",
+    body: (
+      <>
+        <p>
+          I pagamenti sono gestiti da fornitori specializzati. Le modalità disponibili variano in
+          funzione del servizio acquistato. Per i percorsi familiari: Stripe per il pagamento in
+          unica soluzione e Klarna per l’eventuale pagamento rateale, subordinatamente a
+          disponibilità e approvazione del gestore. Per altri servizi può essere disponibile anche
+          PayPal.
+        </p>
+        <p>
+          I dati completi delle carte sono gestiti direttamente dai fornitori di pagamento. Il
+          titolare riceve le informazioni necessarie a gestire ordini, transazioni e adempimenti
+          amministrativi e fiscali. L’email fornita durante il pagamento può essere utilizzata per
+          collegare l’ordine all’account del cliente. Le valutazioni di Klarna relative al
+          pagamento dilazionato sono gestite dal fornitore autonomamente. Per maggiori
+          informazioni:
+        </p>
+        <ul>
+          <li>
+            <External href="https://stripe.com/it/privacy">
+              Informativa sulla privacy di Stripe
+            </External>
+          </li>
+          <li>
+            <External href="https://www.klarna.com/it/privacy/">
+              Informativa sulla privacy di Klarna
+            </External>
+          </li>
+          <li>
+            <External href="https://www.paypal.com/it/legalhub/privacy-full">
+              Informativa sulla privacy di PayPal
+            </External>
+          </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    id: "simulatore",
+    title: "Simulatore finanziario",
+    body: (
+      <p>
+        Le informazioni inserite nel <Link href="/calcolatore">simulatore finanziario</Link>{" "}
+        vengono elaborate nel browser dell’utente, secondo la configurazione del servizio. Se
+        l’utente trasmette volontariamente il riepilogo per richiedere una consulenza, le
+        informazioni saranno trattate per rispondere alla richiesta e svolgere le attività
+        concordate.
+      </p>
+    ),
+  },
+  {
+    id: "destinatari",
+    title: "Destinatari dei dati personali",
+    body: (
+      <>
+        <p>
+          I dati potranno essere trattati o comunicati, nei limiti delle rispettive finalità, a
+          fornitori di servizi informatici, hosting, autenticazione, archiviazione, posta
+          elettronica e videoconferenza; gestori dei pagamenti; consulenti amministrativi,
+          fiscali, contabili e legali; collaboratori autorizzati, enti coinvolti nell’erogazione
+          dei servizi e autorità pubbliche o giudiziarie nei casi previsti dalla legge.
+        </p>
+        <p>
+          Tra i fornitori tecnologici figurano Google Firebase, Vercel, Google Meet e Stripe,
+          oltre agli altri gestori di pagamento disponibili. I soggetti che trattano dati per
+          conto del titolare operano, ove applicabile, quali responsabili del trattamento ai sensi
+          dell’articolo 28 del GDPR. I soggetti che determinano autonomamente finalità e modalità
+          dei propri trattamenti operano come titolari autonomi. I dati non vengono venduti a
+          terzi.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "trasferimenti",
+    title: "Trasferimento dei dati fuori dallo Spazio Economico Europeo",
+    body: (
+      <p>
+        L’utilizzo di fornitori tecnologici può comportare trattamenti in Paesi esterni allo
+        Spazio Economico Europeo, in particolare negli Stati Uniti. Gli eventuali trasferimenti
+        sono effettuati nel rispetto degli articoli 44 e seguenti del GDPR, tramite decisioni di
+        adeguatezza della Commissione europea o altre garanzie appropriate, comprese le clausole
+        contrattuali standard e le eventuali misure supplementari applicabili. Gli interessati
+        possono richiedere informazioni e copia delle garanzie adottate contattando il titolare.
+      </p>
+    ),
+  },
+  {
+    id: "conservazione",
+    title: "Periodi di conservazione",
+    body: (
+      <>
+        <p>
+          I dati sono conservati per il periodo necessario alle finalità del trattamento e agli
+          obblighi normativi.
+        </p>
+        <Table head={["Tipologia", "Periodo o criterio"]} rows={CONSERVAZIONE} />
+        <p>
+          Al termine dei periodi applicabili, i dati vengono cancellati o anonimizzati, salvo
+          obblighi normativi o motivate esigenze di tutela dei diritti.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "sicurezza",
+    title: "Sicurezza e riservatezza",
+    body: (
+      <p>
+        Il trattamento avviene mediante strumenti informatici, digitali e, ove necessario,
+        cartacei. Il titolare adotta misure tecniche e organizzative adeguate alla natura delle
+        informazioni e ai rischi connessi, finalizzate a prevenire accessi non autorizzati,
+        perdita, alterazione, distruzione o divulgazione indebita. I documenti personali dei
+        clienti non vengono sottoposti ad analisi mediante ChatGPT.
+      </p>
+    ),
+  },
+  {
+    id: "decisioni-minori",
+    title: "Decisioni automatizzate e tutela dei minori",
+    body: (
+      <p>
+        Il titolare non adotta decisioni basate esclusivamente su trattamenti automatizzati che
+        producano effetti giuridici o analogamente significativi sugli interessati. Eventuali
+        valutazioni automatizzate dei fornitori dei servizi di pagamento sono disciplinate dalle
+        rispettive informative. Registrazione e acquisto sono riservati ai maggiorenni. Le
+        eventuali attività formative rivolte a minori sono gestite nel rispetto della normativa
+        applicabile, con il coinvolgimento di chi esercita la responsabilità genitoriale quando
+        necessario.
+      </p>
+    ),
+  },
+  {
+    id: "cookie",
+    title: "Cookie e strumenti di memorizzazione",
+    body: (
+      <p>
+        Per le informazioni sulle tipologie, finalità e modalità di gestione dei cookie e degli
+        strumenti di memorizzazione del sito, consultare la{" "}
+        <Link href="/cookie-policy">Cookie Policy</Link>.
+      </p>
+    ),
+  },
+  {
+    id: "diritti",
+    title: "Diritti degli interessati",
+    body: (
+      <>
+        <p>
+          Ai sensi degli articoli da 15 a 22 GDPR, ciascun interessato può, nei casi e alle
+          condizioni previsti:
+        </p>
+        <ul>
+          <li>Accedere ai propri dati e ottenerne copia.</li>
+          <li>Richiedere rettifica, integrazione, cancellazione o limitazione del trattamento.</li>
+          <li>Esercitare il diritto alla portabilità.</li>
+          <li>Opporsi al trattamento fondato sul legittimo interesse.</li>
+          <li>
+            Revocare il consenso eventualmente prestato, senza pregiudicare la liceità del
+            trattamento precedente.
+          </li>
+          <li>
+            Non essere sottoposto a decisioni esclusivamente automatizzate, nei casi previsti dal
+            Regolamento.
+          </li>
+        </ul>
+        <p>
+          Le richieste possono essere trasmesse a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Il
+          titolare risponde entro un mese, salvo proroghe consentite, delle quali l’interessato
+          sarà informato.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "reclamo",
+    title: "Diritto di reclamo",
+    body: (
+      <p>
+        È possibile presentare un reclamo al Garante per la protezione dei dati personali (
+        <External href="https://www.garanteprivacy.it">www.garanteprivacy.it</External>) o
+        rivolgersi all’autorità giudiziaria competente.
+      </p>
+    ),
+  },
+  {
+    id: "aggiornamenti",
+    title: "Aggiornamenti dell’informativa",
+    body: (
+      <p>
+        L’informativa potrà essere aggiornata in relazione a modifiche normative, organizzative e
+        tecnologiche o all’introduzione di nuovi servizi. La versione vigente è disponibile sul
+        sito con la data dell’ultima revisione. In caso di nuove finalità di trattamento, gli
+        interessati saranno informati prima del relativo trattamento secondo la normativa.
+      </p>
+    ),
+  },
+];
 
+export default function PrivacyPage() {
   return (
     <LegalPage
       eyebrow="Privacy"
@@ -311,29 +497,30 @@ export default async function PrivacyPage() {
         <>
           Informativa sul trattamento
           <br />
-          <span className="serif-italic text-[var(--color-accent)]">
-            dei dati personali.
-          </span>
+          <span className="serif-italic text-[var(--color-accent)]">dei dati personali.</span>
         </>
       }
       intro={
         <>
-          Resa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679
-          (GDPR) a chi visita questo sito, si registra all’area riservata,
-          scrive un messaggio o acquista un servizio. Trattamento dei dati e
-          riservatezza sono parte del mio lavoro: qui trovi, in modo leggibile,
-          che cosa raccolgo, perché e per quanto tempo.
+          <span className="mb-4 block text-sm text-[var(--color-muted)]">
+            Ai sensi degli articoli 13 e 14 del Regolamento UE 2016/679 (GDPR) e del D.Lgs.
+            196/2003, come modificato dal D.Lgs. 101/2018.
+          </span>
+          La tutela dei dati personali, della riservatezza e della dignità delle persone
+          rappresenta un principio fondamentale nello svolgimento delle attività professionali di
+          Lucrezia Valentino. La presente informativa descrive le modalità di trattamento dei dati
+          personali degli utenti che consultano il sito, richiedono informazioni, accedono
+          all’area riservata, acquistano prodotti e servizi o partecipano alle attività di
+          consulenza, educazione finanziaria, formazione e orientamento.
         </>
       }
       updatedAt={LEGAL_UPDATED_AT}
-      sections={sections}
+      sections={SECTIONS}
       footnote={
         <>
-          Per il dettaglio dei cookie e degli strumenti di memorizzazione usati
-          dal sito consulta la{" "}
-          <Link href="/cookie-policy">Cookie Policy</Link>; per le condizioni di
-          acquisto dei servizi i{" "}
-          <Link href="/termini">Termini e Condizioni</Link>.
+          Per il dettaglio dei cookie e degli strumenti di memorizzazione usati dal sito consulta
+          la <Link href="/cookie-policy">Cookie Policy</Link>; per le condizioni di acquisto dei
+          servizi i <Link href="/termini">Termini e Condizioni</Link>.
         </>
       }
     />

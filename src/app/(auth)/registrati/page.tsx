@@ -16,6 +16,7 @@ import { auth } from "@/lib/firebase/client";
 import { registerSchema, type RegisterInput } from "@/lib/schemas/user";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { ConsentCheckbox, PrivacyAckText } from "@/components/shared/consent-checkbox";
 
 const FIREBASE_ERRORS: Record<string, string> = {
   "auth/email-already-in-use": "Esiste già un account con questa email",
@@ -26,6 +27,16 @@ const FIREBASE_ERRORS: Record<string, string> = {
 export default function RegisterPage() {
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
+  // Required before either way of creating the account, so it lives outside
+  // the react-hook-form schema (the Google button doesn't submit the form).
+  const [privacyAck, setPrivacyAck] = useState(false);
+  const [privacyError, setPrivacyError] = useState<string | null>(null);
+
+  function requirePrivacyAck(): boolean {
+    if (privacyAck) return true;
+    setPrivacyError("Per creare l’account conferma di aver letto l’informativa.");
+    return false;
+  }
 
   const {
     register,
@@ -35,6 +46,7 @@ export default function RegisterPage() {
 
   async function onSubmit(data: RegisterInput) {
     setServerError(null);
+    if (!requirePrivacyAck()) return;
     try {
       const credential = await createUserWithEmailAndPassword(
         auth,
@@ -61,6 +73,7 @@ export default function RegisterPage() {
 
   async function onGoogleSignIn() {
     setServerError(null);
+    if (!requirePrivacyAck()) return;
     try {
       const credential = await signInWithPopup(auth, new GoogleAuthProvider());
       const idToken = await credential.user.getIdToken();
@@ -129,6 +142,17 @@ export default function RegisterPage() {
             error={errors.password?.message}
             {...register("password")}
           />
+
+          <ConsentCheckbox
+            checked={privacyAck}
+            onChange={(v) => {
+              setPrivacyAck(v);
+              if (v) setPrivacyError(null);
+            }}
+            error={privacyError}
+          >
+            <PrivacyAckText />
+          </ConsentCheckbox>
 
           {serverError ? (
             <p className="text-sm text-[var(--color-error)]">{serverError}</p>

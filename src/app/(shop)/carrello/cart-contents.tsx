@@ -9,21 +9,34 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/providers/firebase-provider";
 import { createCheckoutSession } from "@/lib/actions/checkout";
 import { PaymentMethods } from "@/components/shared/payment-methods";
+import {
+  ConsentCheckbox,
+  PrivacyAckText,
+  TermsAcceptText,
+} from "@/components/shared/consent-checkbox";
+import { isPercorsoSlug } from "@/lib/content/educazione-familiare";
 
 export function CartContents() {
   const { items, removeItem, updateQuantity, totalCents } = useCartStore();
   const { user, loading: authLoading } = useAuth();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [privacyAck, setPrivacyAck] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const consented = privacyAck && termsAccepted;
+  const hasPercorso = items.some((i) => isPercorsoSlug(i.productId));
 
   function handleCheckout() {
     setError(null);
+    if (!consented) return;
     startTransition(async () => {
       const result = await createCheckoutSession({
         items: items.map((i) => ({
           productId: i.productId,
           quantity: i.quantity,
         })),
+        privacyAck: true,
+        termsAccepted: true,
       });
       if (result.ok) {
         window.location.href = result.url;
@@ -170,11 +183,22 @@ export function CartContents() {
           </div>
 
           {user ? (
+            <div className="mt-6 space-y-3">
+              <ConsentCheckbox checked={privacyAck} onChange={setPrivacyAck}>
+                <PrivacyAckText />
+              </ConsentCheckbox>
+              <ConsentCheckbox checked={termsAccepted} onChange={setTermsAccepted}>
+                <TermsAcceptText />
+              </ConsentCheckbox>
+            </div>
+          ) : null}
+
+          {user ? (
             <Button
               className="mt-6 w-full"
               onClick={handleCheckout}
               isLoading={pending}
-              disabled={pending || items.length === 0}
+              disabled={pending || items.length === 0 || !consented}
             >
               {pending ? "Reindirizzamento…" : "Procedi al pagamento"}
             </Button>
@@ -202,7 +226,7 @@ export function CartContents() {
             Continua a sfogliare
           </Link>
         </div>
-        <PaymentMethods detail className="mt-6" />
+        <PaymentMethods detail noPaypal={hasPercorso} className="mt-6" />
       </aside>
     </div>
   );

@@ -188,6 +188,14 @@ export function CustomerThread({ userId, initialMessages }: Props) {
             {pending ? "Invio…" : "Invia"}
           </button>
         </div>
+        <p className="mt-3 text-xs leading-relaxed text-[var(--color-muted)]">
+          I messaggi sono trattati per rispondere alla tua richiesta, come descritto
+          nell&apos;
+          <a href="/privacy" target="_blank" className="underline underline-offset-4">
+            Informativa sul trattamento dei dati personali
+          </a>
+          . Ti chiedo di non inserire dati non necessari alla richiesta.
+        </p>
       </form>
     </div>
   );

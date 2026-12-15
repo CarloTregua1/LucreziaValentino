@@ -28,6 +28,9 @@ export const checkoutCartItemSchema = z.object({
 
 export const createCheckoutSessionSchema = z.object({
   items: z.array(checkoutCartItemSchema).min(1),
+  // The two separate boxes ticked in the cart: privacy notice read, terms accepted.
+  privacyAck: z.literal(true),
+  termsAccepted: z.literal(true),
 });
 
 export type CreateOrderInput = z.infer<typeof createOrderSchema>;

@@ -106,10 +106,17 @@ export default async function TerminiPage() {
         <ol>
           <li>
             Aggiungi al carrello i servizi desiderati e verifica nel riepilogo
-            descrizione, quantità e prezzo totale.
+            descrizione, quantità e prezzo totale. Se acquisti da un link
+            diretto o da un QR code, il riepilogo è mostrato nella pagina di
+            conferma dell’acquisto.
           </li>
           <li>
-            Confermando il carrello vieni indirizzato alla pagina di pagamento
+            Prima di procedere dichiari di aver preso visione dell’
+            <Link href="/privacy">Informativa sul trattamento dei dati personali</Link>{" "}
+            e, con una casella distinta, accetti le presenti condizioni.
+          </li>
+          <li>
+            Confermando vieni indirizzato alla pagina di pagamento
             sicura di Stripe, dove inserisci i dati richiesti.
           </li>
           <li>
@@ -143,8 +150,17 @@ export default async function TerminiPage() {
             e possono essere effettuati con carta di credito o di debito e con
             gli ulteriori metodi mostrati in fase di pagamento, tra cui{" "}
             <strong>Klarna</strong> e <strong>PayPal</strong> ove disponibili.
-            La disponibilità dei singoli metodi dipende da Stripe, dal paese e
-            dall’importo dell’ordine. L’eventuale pagamento dilazionato tramite
+            La disponibilità dei singoli metodi dipende dal servizio
+            acquistato, da Stripe, dal paese e dall’importo dell’ordine.{" "}
+            <strong>
+              I percorsi di educazione finanziaria familiare (Essenza, Armonia,
+              Evoluzione e Orizzonte) si pagano esclusivamente con carta in
+              un’unica soluzione tramite Stripe oppure in tre rate tramite
+              Klarna
+            </strong>
+            , subordinatamente alla disponibilità del servizio e
+            all’approvazione del gestore; per questi percorsi PayPal non è
+            disponibile. L’eventuale pagamento dilazionato tramite
             Klarna costituisce un rapporto autonomo tra il cliente e Klarna,
             soggetto alle condizioni e alle valutazioni di quest’ultima. Allo
             stesso modo, il pagamento tramite PayPal avviene attraverso
@@ -172,6 +188,11 @@ export default async function TerminiPage() {
             concordati; un appuntamento può essere spostato dandone avviso con
             almeno 24 ore di anticipo. L’assenza senza preavviso comporta la
             perdita dell’incontro, che si considera erogato.
+          </p>
+          <p>
+            <strong>Incontri online.</strong> Gli incontri a distanza si
+            svolgono tramite Google Meet. Gli incontri dei percorsi di
+            educazione finanziaria familiare non vengono registrati.
           </p>
           <p>
             <strong>Contenuti digitali.</strong> Sono resi disponibili subito
@@ -210,6 +231,16 @@ export default async function TerminiPage() {
             momento dell’attivazione. Il voucher non è convertibile in denaro;
             il contratto resta in capo all’acquirente, al quale spettano le
             ricevute di pagamento e il diritto di recesso descritto di seguito.
+          </p>
+          <p>
+            L’acquisto per altre persone non attribuisce all’acquirente alcun
+            diritto di accesso alle informazioni personali, economiche o
+            familiari condivise dai beneficiari durante gli incontri, che non
+            vengono comunicate senza il consenso degli interessati, fatti salvi
+            gli obblighi di legge. Il voucher riporta per i beneficiari le
+            informazioni sul trattamento dei loro dati previste
+            dall’art. 14 GDPR; l’informativa completa è nella{" "}
+            <Link href="/privacy#voucher">Privacy Policy</Link>.
           </p>
         </>
       ),

@@ -158,6 +158,15 @@ export function LoginForm() {
         <GoogleIcon />
         Accedi con Google
       </Button>
+      {/* Google sign-in creates the account on first use, with no form to tick. */}
+      <p className="mt-4 text-xs leading-relaxed text-[var(--color-muted)]">
+        Se accedi con Google per la prima volta viene creato un account: proseguendo
+        dichiari di aver preso visione dell&apos;
+        <Link href="/privacy" target="_blank" className="underline underline-offset-4">
+          Informativa sul trattamento dei dati personali
+        </Link>
+        .
+      </p>
     </>
   );
 }

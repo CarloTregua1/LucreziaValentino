@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { MESSAGE_DRAFT_KEY } from "@/lib/message-draft";
-import { buyHref, type Percorso } from "@/lib/content/educazione-familiare";
+import { buyHref, type HighlightDialog, type Percorso } from "@/lib/content/educazione-familiare";
 
 const BTN =
   "inline-block bg-[var(--color-foreground)] px-6 py-3 text-center text-sm tracking-wide text-[var(--color-background)] transition-colors hover:bg-[var(--color-accent)]";
@@ -220,21 +220,56 @@ export function VoucherButton({
   );
 }
 
-/**
- * An in-page link that also opens its target when it is a closed <details>
- * (an FAQ answer), so the visitor lands on the answer rather than a heading.
- */
-export function JumpLink({ target, children, className }: { target: string; children: ReactNode; className?: string }) {
+/** An item of the strip under the hero: opens Lucrezia's text about it. */
+export function HighlightButton({
+  item,
+  className,
+}: {
+  item: HighlightDialog;
+  className?: string;
+}) {
+  const P = "mt-4 leading-relaxed text-[var(--color-foreground-soft)]";
   return (
-    <a
-      href={`#${target}`}
-      className={className}
-      onClick={() => {
-        const el = document.getElementById(target);
-        if (el instanceof HTMLDetailsElement) el.open = true;
-      }}
-    >
-      {children}
-    </a>
+    <DialogButton label={item.label} className={className ?? ""}>
+      {() => (
+        // The dialog sits inside the strip's centred, bold list: reset that.
+        <div className="text-left font-normal tracking-normal">
+          <p className="eyebrow">{item.subtitle}</p>
+          <h2 className="mt-3 font-serif text-4xl text-[var(--color-foreground)]">{item.label}</h2>
+          {item.intro.map((t) => (
+            <p key={t} className={P}>
+              {t}
+            </p>
+          ))}
+          {item.bullets && (
+            <ul className="mt-4 space-y-2 leading-relaxed text-[var(--color-foreground-soft)]">
+              {item.bullets.map((b) => (
+                <li key={b} className="flex gap-3">
+                  <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-[var(--color-accent)]" />
+                  {b}
+                </li>
+              ))}
+            </ul>
+          )}
+          {item.outro?.map((t) => (
+            <p key={t} className={P}>
+              {t}
+            </p>
+          ))}
+          {item.privacyLink && (
+            <p className={P}>
+              Per ulteriori informazioni, consultare l&apos;
+              <a
+                href="/privacy#percorsi-familiari"
+                className="font-medium text-[var(--color-foreground)] underline underline-offset-4 hover:text-[var(--color-accent)]"
+              >
+                informativa sulla privacy
+              </a>
+              .
+            </p>
+          )}
+        </div>
+      )}
+    </DialogButton>
   );
 }
