@@ -204,7 +204,7 @@ export interface HighlightDialog {
   bullets?: string[];
   /** Paragraphs after the list. */
   outro?: string[];
-  /** Closing sentence that links to the privacy policy (Riservatezza only). */
+  /** Closing sentences linking the general and the percorsi privacy notices (Riservatezza only). */
   privacyLink?: boolean;
 }
 

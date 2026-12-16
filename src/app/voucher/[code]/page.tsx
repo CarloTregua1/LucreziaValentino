@@ -150,6 +150,10 @@ export default async function VoucherPage({ params }: Props) {
                 previsti dagli artt. 15–22 GDPR scrivendo al titolare. Informativa completa:{" "}
                 <a href="/privacy#voucher" className="underline underline-offset-2">
                   lucreziavalentino.com/privacy
+                </a>{" "}
+                e{" "}
+                <a href="/privacy/percorsi-familiari" className="underline underline-offset-2">
+                  lucreziavalentino.com/privacy/percorsi-familiari
                 </a>
                 .
               </p>

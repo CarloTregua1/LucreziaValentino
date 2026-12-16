@@ -11,7 +11,7 @@ import { createCheckoutSession } from "@/lib/actions/checkout";
 import { PaymentMethods } from "@/components/shared/payment-methods";
 import {
   ConsentCheckbox,
-  PrivacyAckText,
+  PrivacyAck,
   TermsAcceptText,
 } from "@/components/shared/consent-checkbox";
 import { isPercorsoSlug } from "@/lib/content/educazione-familiare";
@@ -185,7 +185,7 @@ export function CartContents() {
           {user ? (
             <div className="mt-6 space-y-3">
               <ConsentCheckbox checked={privacyAck} onChange={setPrivacyAck}>
-                <PrivacyAckText />
+                <PrivacyAck percorsi={hasPercorso} />
               </ConsentCheckbox>
               <ConsentCheckbox checked={termsAccepted} onChange={setTermsAccepted}>
                 <TermsAcceptText />

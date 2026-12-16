@@ -251,7 +251,12 @@ const SECTIONS: LegalSection[] = [
         delle attività educative, la predisposizione degli strumenti operativi e gli eventuali
         incontri di verifica. Gli incontri si svolgono in un ambiente professionale, riservato,
         rispettoso e non giudicante. Ai partecipanti viene fornita un’informativa specifica prima
-        della raccolta diretta delle informazioni necessarie.
+        della raccolta diretta delle informazioni necessarie.{" "}
+        <Link href="/privacy/percorsi-familiari">
+          Consulta l’informativa privacy specifica dei percorsi di educazione finanziaria e
+          autonomia economica familiare
+        </Link>
+        .
       </p>
     ),
   },

@@ -24,6 +24,7 @@ const PAGE_MODIFIED: Record<string, string> = {
   "/calcolatore": "2026-10-24",
   "/educazione-finanziaria-familiare": "2026-12-11",
   "/privacy": LEGAL_UPDATED_AT_ISO,
+  "/privacy/percorsi-familiari": LEGAL_UPDATED_AT_ISO,
   "/cookie-policy": LEGAL_UPDATED_AT_ISO,
   "/termini": LEGAL_UPDATED_AT_ISO,
 };
@@ -98,6 +99,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${baseUrl}/privacy`,
       lastModified: modified("/privacy"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/privacy/percorsi-familiari`,
+      lastModified: modified("/privacy/percorsi-familiari"),
       changeFrequency: "yearly",
       priority: 0.3,
     },

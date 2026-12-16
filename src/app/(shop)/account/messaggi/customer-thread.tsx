@@ -15,7 +15,8 @@ import {
 } from "@/lib/actions/messages";
 import type { MessageDoc } from "@/types";
 import { COLLECTIONS } from "@/lib/constants";
-import { MESSAGE_DRAFT_KEY } from "@/lib/message-draft";
+import { MESSAGE_DRAFT_KEY, MESSAGE_PERCORSI_KEY } from "@/lib/message-draft";
+import { ConsentCheckbox, PrivacyAck } from "@/components/shared/consent-checkbox";
 
 interface Props {
   userId: string;
@@ -27,6 +28,12 @@ export function CustomerThread({ userId, initialMessages }: Props) {
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  // First contact only: the unticked «presa visione» box. `percorsi` switches
+  // to the wording naming both notices when the draft came from the colloquio.
+  const [privacyAck, setPrivacyAck] = useState(false);
+  const [privacyError, setPrivacyError] = useState<string | null>(null);
+  const [percorsi, setPercorsi] = useState(false);
+  const firstContact = messages.length === 0;
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -34,8 +41,11 @@ export function CustomerThread({ userId, initialMessages }: Props) {
   useEffect(() => {
     try {
       const draft = sessionStorage.getItem(MESSAGE_DRAFT_KEY);
+      const fromPercorsi = sessionStorage.getItem(MESSAGE_PERCORSI_KEY) === "1";
+      sessionStorage.removeItem(MESSAGE_PERCORSI_KEY);
       if (!draft) return;
       sessionStorage.removeItem(MESSAGE_DRAFT_KEY);
+      setPercorsi(fromPercorsi);
       setContent(draft.slice(0, 2000));
       textareaRef.current?.focus();
     } catch {
@@ -79,9 +89,13 @@ export function CustomerThread({ userId, initialMessages }: Props) {
     setError(null);
     const trimmed = content.trim();
     if (!trimmed) return;
+    if (firstContact && !privacyAck) {
+      setPrivacyError("Per inviare il messaggio conferma di aver preso visione dell’informativa.");
+      return;
+    }
     setContent("");
     startTransition(async () => {
-      const result = await sendCustomerMessage(trimmed);
+      const result = await sendCustomerMessage(trimmed, privacyAck);
       if (!result.ok) {
         setError(result.error);
         setContent(trimmed);
@@ -176,6 +190,20 @@ export function CustomerThread({ userId, initialMessages }: Props) {
         {error && (
           <p className="mt-2 text-sm text-[var(--color-error)]">{error}</p>
         )}
+        {firstContact ? (
+          <div className="mt-3">
+            <ConsentCheckbox
+              checked={privacyAck}
+              onChange={(v) => {
+                setPrivacyAck(v);
+                if (v) setPrivacyError(null);
+              }}
+              error={privacyError}
+            >
+              <PrivacyAck percorsi={percorsi} />
+            </ConsentCheckbox>
+          </div>
+        ) : null}
         <div className="mt-3 flex items-center justify-between">
           <p className="text-xs uppercase tracking-widest text-[var(--color-muted)]">
             {content.length}/2000 · ⌘ + Invio per inviare

@@ -7,7 +7,7 @@ import { isLinkPurchasable } from "@/lib/stripe/link-checkout";
 import { isPercorsoSlug } from "@/lib/content/educazione-familiare";
 import {
   ConsentCheckbox,
-  PrivacyAckText,
+  PrivacyAck,
   TermsAcceptText,
 } from "@/components/shared/consent-checkbox";
 import { PaymentMethods } from "@/components/shared/payment-methods";
@@ -128,7 +128,7 @@ export default async function AcquistaPage({ params, searchParams }: Props) {
           {da ? <input type="hidden" name="da" value={da} /> : null}
 
           <ConsentCheckbox name="privacy">
-            <PrivacyAckText />
+            <PrivacyAck percorsi={percorso} />
           </ConsentCheckbox>
           <ConsentCheckbox name="termini">
             <TermsAcceptText />

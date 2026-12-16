@@ -31,7 +31,15 @@ function validateContent(raw: string): { ok: true; content: string } | { ok: fal
 
 /* ──────────────────────────── Customer → admin ──────────────────────────── */
 
-export async function sendCustomerMessage(content: string): Promise<ActionResult> {
+/**
+ * `privacyAck`: the first-contact checkbox («Dichiaro di aver preso visione
+ * dell'Informativa…»). Required to open a conversation; later messages don't
+ * ask again.
+ */
+export async function sendCustomerMessage(
+  content: string,
+  privacyAck = false,
+): Promise<ActionResult> {
   const user = await getAuthUser();
   if (!user) return { ok: false, error: "Sessione scaduta. Accedi di nuovo." };
 
@@ -54,6 +62,12 @@ export async function sendCustomerMessage(content: string): Promise<ActionResult
 
   const conv = await conversationRef.get();
   const isNew = !conv.exists;
+  if (isNew && !privacyAck) {
+    return {
+      ok: false,
+      error: "Per inviare il messaggio conferma di aver preso visione dell’informativa.",
+    };
+  }
 
   const message: MessageDoc = {
     id: messageRef.id,

@@ -59,6 +59,32 @@ export function PrivacyAckText() {
   );
 }
 
+/**
+ * The percorsi familiari wording (gift voucher included), from Lucrezia's
+ * email of 16 December 2026: both notices, each linked.
+ */
+export function PercorsiPrivacyAckText() {
+  return (
+    <>
+      Dichiaro di aver preso visione dell&apos;
+      <Link href="/privacy" target="_blank" className={LINK}>
+        Informativa privacy generale
+      </Link>{" "}
+      e dell&apos;
+      <Link href="/privacy/percorsi-familiari" target="_blank" className={LINK}>
+        Informativa privacy specifica dei percorsi di educazione finanziaria e autonomia
+        economica familiare
+      </Link>
+      .
+    </>
+  );
+}
+
+/** General wording, or the percorsi one when the purchase involves a percorso. */
+export function PrivacyAck({ percorsi = false }: { percorsi?: boolean }) {
+  return percorsi ? <PercorsiPrivacyAckText /> : <PrivacyAckText />;
+}
+
 export function TermsAcceptText() {
   return (
     <>

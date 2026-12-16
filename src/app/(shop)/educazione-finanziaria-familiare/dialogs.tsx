@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { MESSAGE_DRAFT_KEY } from "@/lib/message-draft";
+import { MESSAGE_DRAFT_KEY, MESSAGE_PERCORSI_KEY } from "@/lib/message-draft";
 import { buyHref, type HighlightDialog, type Percorso } from "@/lib/content/educazione-familiare";
 
 const BTN =
@@ -122,6 +122,7 @@ export function ColloquioButton({
       `Preferenza oraria: ${fascia.toLowerCase()}.`;
     try {
       sessionStorage.setItem(MESSAGE_DRAFT_KEY, testo);
+      sessionStorage.setItem(MESSAGE_PERCORSI_KEY, "1");
     } catch {
       // Storage blocked: the visitor lands on an empty box, which still works.
     }
@@ -264,6 +265,14 @@ export function HighlightButton({
                 className="font-medium text-[var(--color-foreground)] underline underline-offset-4 hover:text-[var(--color-accent)]"
               >
                 informativa sulla privacy
+              </a>
+              .{" "}
+              <a
+                href="/privacy/percorsi-familiari"
+                className="font-medium text-[var(--color-foreground)] underline underline-offset-4 hover:text-[var(--color-accent)]"
+              >
+                Consulta l&apos;informativa privacy specifica dei percorsi di educazione finanziaria
+                e autonomia economica familiare
               </a>
               .
             </p>
